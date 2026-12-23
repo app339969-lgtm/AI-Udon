@@ -1,0 +1,10 @@
+# Large dataset files (~7.7 GB; exceeds GitHub 100 MB file limit)
+data/
+
+# OS / Editor / Python artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+__pycache__/
+.venv/
