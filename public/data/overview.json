@@ -1,7 +1,8 @@
 {
   "title": "รายการ 59 | ทักษะการวิเคราะห์ข้อมูล ระดับ ปวช.",
-  "subtitle": "ดัชนีชุดข้อมูลฝึกซ้อม P01–P20 และผลการวิเคราะห์หลังคลีนข้อมูลแบบไม่ตกหล่น",
+  "subtitle": "แดชบอร์ดวิเคราะห์ชุดข้อมูล P01–P20 ตามเกณฑ์การแข่งขัน 100 คะแนนเต็ม",
   "pdf_updated": "20 ธันวาคม 2569",
+  "data_cutoff": "2026-12-23 13:10 ICT",
   "totals": {
     "datasets": 20,
     "rows_in": 38771228,
@@ -14,7 +15,9 @@
     "qmarks_normalized": 624096,
     "apostrophes_stripped": 8418220,
     "dates_converted": 541909,
-    "floats_formatted": 51174
+    "floats_formatted": 51174,
+    "exact_row_duplicates": 51982,
+    "avg_completeness_pct": 95.79
   },
   "domains": [
     {
@@ -146,8 +149,16 @@
       "source_url": "https://archive.ics.uci.edu/dataset/352/online+retail",
       "scope": "สหราชอาณาจักร | ธ.ค. 2010–ธ.ค. 2011",
       "pdf_rows": "541,909",
+      "primary_key": "InvoiceNo + StockCode (composite line)",
+      "fk_check_label": "ความสมบูรณ์คีย์ InvoiceNo + StockCode ไม่ว่าง",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 5268,
+      "exact_row_dup_pct": 0.972,
+      "completeness_pct": 96.85,
+      "iqr_outliers_total": 143243,
       "input_file": "P01.xlsx",
       "output_file": "P01.csv",
+      "sample_csv": "/data/samples/P01_sample.csv",
       "input_bytes": 23715344,
       "output_bytes": 47100511,
       "rows": 541909,
@@ -164,7 +175,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 2.11
+      "elapsed_sec": 4.49
     },
     {
       "code": "P02",
@@ -173,8 +184,16 @@
       "source_url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
       "scope": "อังกฤษและเวลส์ | ชุดรายปี 2024",
       "pdf_rows": "932,974",
+      "primary_key": "transaction_id",
+      "fk_check_label": "ความเป็นเอกลักษณ์ของ transaction_id",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 90.58,
+      "iqr_outliers_total": 60699,
       "input_file": "P02.csv",
       "output_file": "P02.csv",
+      "sample_csv": "/data/samples/P02_sample.csv",
       "input_bytes": 162693950,
       "output_bytes": 132948924,
       "rows": 932974,
@@ -191,7 +210,7 @@
       "header_added": true,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 3.25
+      "elapsed_sec": 9.0
     },
     {
       "code": "P03",
@@ -200,8 +219,16 @@
       "source_url": "https://fdc.nal.usda.gov/download-datasets.html",
       "scope": "รุ่น ต.ค. 2026 | เน้นน้ำตาลและโซเดียม",
       "pdf_rows": "2,010,212",
+      "primary_key": "fdc_id",
+      "fk_check_label": "ความเป็นเอกลักษณ์ของ fdc_id",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 96.18,
+      "iqr_outliers_total": 232886,
       "input_file": "P03.csv",
       "output_file": "P03.csv",
+      "sample_csv": "/data/samples/P03_sample.csv",
       "input_bytes": 234632888,
       "output_bytes": 234631503,
       "rows": 2010212,
@@ -218,7 +245,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 9.0
+      "elapsed_sec": 17.33
     },
     {
       "code": "P04",
@@ -227,8 +254,16 @@
       "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
       "scope": "สหรัฐฯ | เลือกช่วงเวลาและประเภทบริการ",
       "pdf_rows": "ตามตัวกรอง",
+      "primary_key": "Complaint ID",
+      "fk_check_label": "ความเป็นเอกลักษณ์ของ Complaint ID",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 90.23,
+      "iqr_outliers_total": 3071703,
       "input_file": "P04.csv",
       "output_file": "P04.csv",
+      "sample_csv": "/data/samples/P04_sample.csv",
       "input_bytes": 6070624923,
       "output_bytes": 6070624875,
       "rows": 19988450,
@@ -245,7 +280,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 79.99
+      "elapsed_sec": 200.66
     },
     {
       "code": "P05",
@@ -254,8 +289,16 @@
       "source_url": "https://ec.europa.eu/eurostat/comext/newxtweb/",
       "scope": "สหภาพยุโรป | เลือกประเทศ สินค้า และเดือน",
       "pdf_rows": "ตามตัวกรอง",
+      "primary_key": "reporter + partner + flow + TIME_PERIOD",
+      "fk_check_label": "ความครบถ้วนของคู่คีย์ประเทศ-คู่ค้า-ทิศทาง",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 89.47,
+      "iqr_outliers_total": 10,
       "input_file": "P05.csv",
       "output_file": "P05.csv",
+      "sample_csv": "/data/samples/P05_sample.csv",
       "input_bytes": 23320,
       "output_bytes": 23213,
       "rows": 112,
@@ -281,8 +324,16 @@
       "source_url": "https://www.fao.org/faostat/en/#data/QCL",
       "scope": "หลายประเทศ | 1961–2024",
       "pdf_rows": "4,209,110",
+      "primary_key": "Area Code + Item Code + Element Code + Year",
+      "fk_check_label": "ความสอดคล้อง Year == Year Code",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 93.32,
+      "iqr_outliers_total": 276960,
       "input_file": "P06.csv",
       "output_file": "P06.csv",
+      "sample_csv": "/data/samples/P06_sample.csv",
       "input_bytes": 518279797,
       "output_bytes": 505652463,
       "rows": 4209110,
@@ -299,7 +350,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 18.64
+      "elapsed_sec": 29.35
     },
     {
       "code": "P07",
@@ -308,8 +359,16 @@
       "source_url": "https://data.cityofnewyork.us/d/erm2-nwe9/",
       "scope": "นิวยอร์ก | 1–19 ม.ค. 2025",
       "pdf_rows": "224,888",
+      "primary_key": "unique_key",
+      "fk_check_label": "ความสมเหตุสมผล closed_date >= created_date",
+      "fk_pass_rate": 99.99,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 98.91,
+      "iqr_outliers_total": 31762,
       "input_file": "P07.csv",
       "output_file": "P07.csv",
+      "sample_csv": "/data/samples/P07_sample.csv",
       "input_bytes": 32051543,
       "output_bytes": 31818866,
       "rows": 224888,
@@ -326,7 +385,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 1.13
+      "elapsed_sec": 2.14
     },
     {
       "code": "P08",
@@ -335,8 +394,16 @@
       "source_url": "https://transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&V0s1_b0yB=D&gnoyr_VQ=FGJ",
       "scope": "เที่ยวบินสหรัฐฯ | ม.ค. 2025",
       "pdf_rows": "539,747",
+      "primary_key": "FlightDate + Reporting_Airline + Flight_Number + Origin",
+      "fk_check_label": "ความสอดคล้อง Cancelled/Diverted กับ ArrDelay ว่าง",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 77.59,
+      "iqr_outliers_total": 146078,
       "input_file": "P08.csv",
       "output_file": "P08.csv",
+      "sample_csv": "/data/samples/P08_sample.csv",
       "input_bytes": 65623572,
       "output_bytes": 65083821,
       "rows": 539747,
@@ -353,7 +420,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 3.42
+      "elapsed_sec": 6.28
     },
     {
       "code": "P09",
@@ -362,8 +429,16 @@
       "source_url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
       "scope": "แท็กซี่เหลืองนิวยอร์ก | 1–5 ม.ค. 2025",
       "pdf_rows": "443,698",
+      "primary_key": "VendorID + tpep_pickup_datetime + PULocationID",
+      "fk_check_label": "ความสมเหตุสมผล dropoff >= pickup",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 98.52,
+      "iqr_outliers_total": 150570,
       "input_file": "P09.csv",
       "output_file": "P09.csv",
+      "sample_csv": "/data/samples/P09_sample.csv",
       "input_bytes": 47296463,
       "output_bytes": 47296425,
       "rows": 443698,
@@ -380,7 +455,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 2.66
+      "elapsed_sec": 5.06
     },
     {
       "code": "P10",
@@ -389,8 +464,16 @@
       "source_url": "https://data.seoul.go.kr/dataList/OA-15182/F/1/datasetView.do",
       "scope": "โซล | พ.ค.–ก.ค. 2016",
       "pdf_rows": "327,599",
+      "primary_key": "rental_time + rental_station_id + return_time",
+      "fk_check_label": "ความสมเหตุสมผล return_time >= rental_time",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 5,
+      "exact_row_dup_pct": 0.002,
+      "completeness_pct": 100.0,
+      "iqr_outliers_total": 33806,
       "input_file": "P10.csv",
       "output_file": "P10.csv",
+      "sample_csv": "/data/samples/P10_sample.csv",
       "input_bytes": 41556512,
       "output_bytes": 41556509,
       "rows": 327599,
@@ -407,7 +490,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 1.53
+      "elapsed_sec": 2.48
     },
     {
       "code": "P11",
@@ -416,8 +499,16 @@
       "source_url": "https://www.gov.uk/government/statistical-data-sets/road-safety-open-data",
       "scope": "เหตุชนบนถนนในบริเตนใหญ่ | 2022–2024",
       "pdf_rows": "311,189",
+      "primary_key": "collision_index",
+      "fk_check_label": "ความเป็นเอกลักษณ์ของ collision_index",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 100.0,
+      "iqr_outliers_total": 119318,
       "input_file": "P11.csv",
       "output_file": "P11.csv",
+      "sample_csv": "/data/samples/P11_sample.csv",
       "input_bytes": 42727908,
       "output_bytes": 42727905,
       "rows": 311189,
@@ -434,7 +525,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 2.32
+      "elapsed_sec": 3.91
     },
     {
       "code": "P12",
@@ -443,8 +534,16 @@
       "source_url": "https://lehd.ces.census.gov/data/lehd-code-samples/sections/lodes.html",
       "scope": "การเดินทางภายในรัฐไอดาโฮ | 2023",
       "pdf_rows": "703,750",
+      "primary_key": "w_geocode + h_geocode",
+      "fk_check_label": "สมดุลผลรวม S000 == SA01+SA02+SA03",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 100.0,
+      "iqr_outliers_total": 59322,
       "input_file": "P12.csv",
       "output_file": "P12.csv",
+      "sample_csv": "/data/samples/P12_sample.csv",
       "input_bytes": 54893630,
       "output_bytes": 54893627,
       "rows": 703750,
@@ -461,7 +560,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 3.74
+      "elapsed_sec": 6.26
     },
     {
       "code": "P13",
@@ -470,8 +569,16 @@
       "source_url": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
       "scope": "ปักกิ่ง | 12 สถานี | มี.ค. 2013–ก.พ. 2017",
       "pdf_rows": "420,768",
+      "primary_key": "station + year + month + day + hour",
+      "fk_check_label": "ความเป็นเอกลักษณ์ของสถานี-วัน-ชั่วโมง",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 98.97,
+      "iqr_outliers_total": 33800,
       "input_file": "P13.csv",
       "output_file": "P13.csv",
+      "sample_csv": "/data/samples/P13_sample.csv",
       "input_bytes": 28015403,
       "output_bytes": 27867346,
       "rows": 420768,
@@ -488,7 +595,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 2.17
+      "elapsed_sec": 6.55
     },
     {
       "code": "P14",
@@ -497,8 +604,16 @@
       "source_url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/",
       "scope": "สหรัฐฯ | 2020–2024",
       "pdf_rows": "337,640",
+      "primary_key": "EVENT_ID",
+      "fk_check_label": "ความเป็นเอกลักษณ์ของ EVENT_ID",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 91.97,
+      "iqr_outliers_total": 107529,
       "input_file": "P14.csv",
       "output_file": "P14.csv",
+      "sample_csv": "/data/samples/P14_sample.csv",
       "input_bytes": 46255998,
       "output_bytes": 46255995,
       "rows": 337640,
@@ -515,7 +630,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 2.23
+      "elapsed_sec": 3.47
     },
     {
       "code": "P15",
@@ -524,8 +639,16 @@
       "source_url": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
       "scope": "ลอนดอน | 29 ครัวเรือน | 2011–2014",
       "pdf_rows": "983,825",
+      "primary_key": "household_id + timestamp",
+      "fk_check_label": "ความสมบูรณ์ของหน่วย kWh >= 0",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 677,
+      "exact_row_dup_pct": 0.069,
+      "completeness_pct": 100.0,
+      "iqr_outliers_total": 89959,
       "input_file": "P15.csv",
       "output_file": "P15.csv",
+      "sample_csv": "/data/samples/P15_sample.csv",
       "input_bytes": 46990650,
       "output_bytes": 46990647,
       "rows": 983825,
@@ -542,7 +665,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 2.74
+      "elapsed_sec": 6.01
     },
     {
       "code": "P16",
@@ -551,8 +674,16 @@
       "source_url": "https://archive.ics.uci.edu/dataset/31/covertype",
       "scope": "พื้นที่ป่าในรัฐโคโลราโด | ชุดเต็ม",
       "pdf_rows": "581,012",
+      "primary_key": "Row index (spatial 30x30m cell)",
+      "fk_check_label": "ความถูกต้องผลรวม One-Hot Wilderness == 1",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 100.0,
+      "iqr_outliers_total": 31554,
       "input_file": "P16.csv",
       "output_file": "P16.csv",
+      "sample_csv": "/data/samples/P16_sample.csv",
       "input_bytes": 75170111,
       "output_bytes": 75170108,
       "rows": 581012,
@@ -569,7 +700,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 7.05
+      "elapsed_sec": 9.51
     },
     {
       "code": "P17",
@@ -578,8 +709,16 @@
       "source_url": "https://data.cityofnewyork.us/Environment/2015-Street-Tree-Census-Tree-Data/uvpi-gqnh/about_data",
       "scope": "ต้นไม้ริมถนนนิวยอร์ก | สำรวจปี 2015",
       "pdf_rows": "683,788",
+      "primary_key": "tree_id",
+      "fk_check_label": "ความเป็นเอกลักษณ์ของ tree_id",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 98.27,
+      "iqr_outliers_total": 27912,
       "input_file": "P17.csv",
       "output_file": "P17.csv",
+      "sample_csv": "/data/samples/P17_sample.csv",
       "input_bytes": 104127646,
       "output_bytes": 104127643,
       "rows": 683788,
@@ -596,7 +735,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 4.72
+      "elapsed_sec": 6.33
     },
     {
       "code": "P18",
@@ -605,8 +744,16 @@
       "source_url": "https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset",
       "scope": "กิจกรรมผู้เรียนในรายวิชา BBB | รอบ 2014J",
       "pdf_rows": "438,424",
+      "primary_key": "id_student + id_site + date",
+      "fk_check_label": "ความสมบูรณ์ sum_click > 0",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 39297,
+      "exact_row_dup_pct": 8.963,
+      "completeness_pct": 100.0,
+      "iqr_outliers_total": 55469,
       "input_file": "P18.csv",
       "output_file": "P18.csv",
+      "sample_csv": "/data/samples/P18_sample.csv",
       "input_bytes": 16953914,
       "output_bytes": 16953911,
       "rows": 438424,
@@ -623,7 +770,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 1.19
+      "elapsed_sec": 2.51
     },
     {
       "code": "P19",
@@ -632,8 +779,16 @@
       "source_url": "https://dumps.wikimedia.org/other/pageviews/readme.html",
       "scope": "ภาษาอังกฤษ | 2 ช่วงรายชั่วโมง | 15 ม.ค. 2025",
       "pdf_rows": "4,792,848",
+      "primary_key": "hour_ending_utc + project + page_title",
+      "fk_check_label": "ความสมบูรณ์ pageviews >= 1",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 0,
+      "exact_row_dup_pct": 0.0,
+      "completeness_pct": 100.0,
+      "iqr_outliers_total": 670436,
       "input_file": "P19.csv",
       "output_file": "P19.csv",
+      "sample_csv": "/data/samples/P19_sample.csv",
       "input_bytes": 231717177,
       "output_bytes": 231717174,
       "rows": 4792848,
@@ -650,7 +805,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 15.7
+      "elapsed_sec": 28.75
     },
     {
       "code": "P20",
@@ -659,8 +814,16 @@
       "source_url": "https://archive.ics.uci.edu/dataset/117/census+income+kdd",
       "scope": "สำรวจประชากรสหรัฐฯ | 1994–1995",
       "pdf_rows": "299,285",
+      "primary_key": "Row index (survey record)",
+      "fk_check_label": "ความครบถ้วนคลาสเป้าหมาย income_bracket",
+      "fk_pass_rate": 100.0,
+      "exact_row_duplicates": 6735,
+      "exact_row_dup_pct": 2.25,
+      "completeness_pct": 95.02,
+      "iqr_outliers_total": 9439,
       "input_file": "P20.csv",
       "output_file": "P20.csv",
+      "sample_csv": "/data/samples/P20_sample.csv",
       "input_bytes": 143497009,
       "output_bytes": 142870355,
       "rows": 299285,
@@ -677,7 +840,7 @@
       "header_added": false,
       "header_renamed": false,
       "verified": true,
-      "elapsed_sec": 2.89
+      "elapsed_sec": 5.29
     }
   ]
 }

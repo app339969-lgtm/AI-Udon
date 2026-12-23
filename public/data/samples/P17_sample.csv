@@ -1,0 +1,51 @@
+tree_id,created_at,tree_dbh,stump_diam,curb_loc,status,health,spc_latin,spc_common,steward,guards,sidewalk,user_type,zipcode,boroname,nta_name
+3,2015-05-19T00:00:00.000,24,0,OnCurb,Alive,Good,Quercus palustris,pin oak,1or2,None,Damage,NYC Parks Staff,10474,Bronx,Hunts Point
+4,2015-05-19T00:00:00.000,20,0,OnCurb,Alive,Good,Quercus palustris,pin oak,1or2,None,NoDamage,NYC Parks Staff,10474,Bronx,Hunts Point
+7,2015-05-19T00:00:00.000,3,0,OnCurb,Alive,Poor,Betula pendula,silver birch,3or4,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+8,2015-05-19T00:00:00.000,3,0,OnCurb,Alive,Poor,Betula pendula,silver birch,3or4,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+9,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Poor,Betula pendula,silver birch,3or4,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+10,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Good,Tilia cordata,littleleaf linden,3or4,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+11,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Good,Tilia cordata,littleleaf linden,3or4,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+12,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Good,Tilia cordata,littleleaf linden,3or4,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+13,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Good,Tilia cordata,littleleaf linden,3or4,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+14,2015-05-19T00:00:00.000,3,0,OnCurb,Alive,Good,Gleditsia triacanthos var. inermis,honeylocust,3or4,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+15,2015-05-19T00:00:00.000,3,0,OnCurb,Alive,Fair,Tilia cordata,littleleaf linden,3or4,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+16,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Good,Gleditsia triacanthos var. inermis,honeylocust,3or4,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+17,2015-05-19T00:00:00.000,2,0,OnCurb,Dead,,,,,,,TreesCount Staff,10474,Bronx,Hunts Point
+18,2015-05-19T00:00:00.000,2,0,OnCurb,Alive,Poor,Tilia cordata,littleleaf linden,1or2,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+19,2015-05-19T00:00:00.000,3,0,OnCurb,Alive,Poor,Tilia cordata,littleleaf linden,1or2,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+20,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Poor,Tilia cordata,littleleaf linden,1or2,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+21,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Fair,Tilia cordata,littleleaf linden,1or2,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+22,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Poor,Tilia cordata,littleleaf linden,1or2,None,NoDamage,TreesCount Staff,10474,Bronx,Hunts Point
+23,2015-05-19T00:00:00.000,0,3,OnCurb,Stump,,,,,,,TreesCount Staff,10474,Bronx,Hunts Point
+26,2015-05-19T00:00:00.000,14,0,OnCurb,Alive,Good,Gleditsia triacanthos var. inermis,honeylocust,None,None,Damage,TreesCount Staff,10455,Bronx,Longwood
+27,2015-05-19T00:00:00.000,3,0,OnCurb,Alive,Poor,Cercis canadensis,eastern redbud,None,None,Damage,TreesCount Staff,10455,Bronx,Longwood
+28,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Fair,Cercis canadensis,eastern redbud,None,None,Damage,TreesCount Staff,10455,Bronx,Longwood
+29,2015-05-19T00:00:00.000,7,0,OnCurb,Alive,Good,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+30,2015-05-19T00:00:00.000,8,0,OnCurb,Alive,Good,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+31,2015-05-19T00:00:00.000,7,0,OnCurb,Alive,Good,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+32,2015-05-19T00:00:00.000,8,0,OnCurb,Alive,Fair,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+33,2015-05-19T00:00:00.000,7,0,OnCurb,Alive,Good,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+34,2015-05-19T00:00:00.000,5,0,OnCurb,Alive,Fair,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+35,2015-05-19T00:00:00.000,6,0,OnCurb,Alive,Fair,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+36,2015-05-19T00:00:00.000,5,0,OnCurb,Alive,Good,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+37,2015-05-19T00:00:00.000,5,0,OnCurb,Alive,Good,Acer rubrum,red maple,None,None,Damage,TreesCount Staff,10455,Bronx,Longwood
+38,2015-05-19T00:00:00.000,17,0,OnCurb,Alive,Good,Platanus x acerifolia,London planetree,None,None,Damage,TreesCount Staff,10455,Bronx,Longwood
+39,2015-05-19T00:00:00.000,0,31,OnCurb,Stump,,,,,,,TreesCount Staff,10455,Bronx,Longwood
+40,2015-05-19T00:00:00.000,19,0,OnCurb,Alive,Good,Platanus x acerifolia,London planetree,None,None,Damage,TreesCount Staff,10455,Bronx,Longwood
+41,2015-05-19T00:00:00.000,21,0,OnCurb,Alive,Good,Platanus x acerifolia,London planetree,None,None,Damage,TreesCount Staff,10455,Bronx,Longwood
+42,2015-05-19T00:00:00.000,18,0,OnCurb,Alive,Good,Platanus x acerifolia,London planetree,None,None,Damage,TreesCount Staff,10455,Bronx,Longwood
+43,2015-05-19T00:00:00.000,4,0,OffsetFromCurb,Alive,Good,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+44,2015-05-19T00:00:00.000,5,0,OffsetFromCurb,Alive,Good,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+45,2015-05-19T00:00:00.000,3,0,OnCurb,Alive,Good,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+46,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Fair,Zelkova serrata,Japanese zelkova,None,None,Damage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+47,2015-05-19T00:00:00.000,3,0,OnCurb,Alive,Good,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+48,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Fair,Zelkova serrata,Japanese zelkova,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+49,2015-05-19T00:00:00.000,13,0,OnCurb,Alive,Good,Gleditsia triacanthos var. inermis,honeylocust,None,None,Damage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+50,2015-05-19T00:00:00.000,13,0,OnCurb,Alive,Good,Gleditsia triacanthos var. inermis,honeylocust,None,None,Damage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+51,2015-05-19T00:00:00.000,13,0,OnCurb,Alive,Good,Gleditsia triacanthos var. inermis,honeylocust,None,None,Damage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+52,2015-05-19T00:00:00.000,5,0,OnCurb,Alive,Good,Gleditsia triacanthos var. inermis,honeylocust,None,None,Damage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+53,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Good,Gleditsia triacanthos var. inermis,honeylocust,1or2,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+54,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Good,Fraxinus pennsylvanica,green ash,None,None,Damage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+55,2015-05-19T00:00:00.000,4,0,OnCurb,Alive,Good,Fraxinus pennsylvanica,green ash,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
+56,2015-05-19T00:00:00.000,11,0,OnCurb,Alive,Fair,Gleditsia triacanthos var. inermis,honeylocust,None,None,NoDamage,TreesCount Staff,10455,Bronx,Melrose South-Mott Haven North
