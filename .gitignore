@@ -1,5 +1,6 @@
 # Large dataset files (~7.7 GB; exceeds GitHub 100 MB file limit)
 data/
+data_cleaned/
 
 # OS / Editor / Python artifacts
 .DS_Store
