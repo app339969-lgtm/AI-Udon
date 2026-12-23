@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายการ 59 | แดชบอร์ดวิเคราะห์ชุดข้อมูลฝึกซ้อม P01–P20</title>
+  <meta name="description" content="แดชบอร์ดสรุปผลการวิเคราะห์และคลีนข้อมูลแบบไม่ตกหล่น (38,771,228 แถว) สำหรับชุดข้อมูลฝึกซ้อม P01–P20 ทักษะการวิเคราะห์ข้อมูล ระดับ ปวช." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js" defer></script>
+  <script src="/js/app.js" type="module" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">รายการ 59 · ระดับ ปวช.</div>
+        <h1>แดชบอร์ดทักษะการวิเคราะห์ข้อมูล (P01–P20)</h1>
+        <p class="brand-sub">วิเคราะห์และคลีนข้อมูลจริงจากทุกเรคอร์ดแบบไม่ตกหล่น 100%</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-outline" href="https://github.com/app339969-lgtm/AI-Udon" target="_blank" rel="noopener noreferrer">
+          GitHub Repo
+        </a>
+        <button id="themeToggle" class="btn-theme" type="button" aria-label="สลับโหมดสี">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">โหมดมืด</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-wrap" aria-label="มุมมองหลัก">
+      <div class="container nav-tabs">
+        <button class="nav-tab active" data-tab="overview" type="button">ภาพรวมพอร์ตข้อมูล &amp; ผลคลีน</button>
+        <button class="nav-tab" data-tab="explorer" type="button">เจาะลึกชุดข้อมูล (P01–P20)</button>
+        <button class="nav-tab" data-tab="rules" type="button">กติกา เอกสาร &amp; ข้อควรระวัง</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div id="overviewKpis" class="kpi-grid"></div>
+
+      <div class="cleaning-banner card">
+        <div class="cleaning-banner-head">
+          <div>
+            <span class="pill pill-success">PASS · 20/20 ไฟล์</span>
+            <h2>ผลยืนยันการคลีนข้อมูลแบบไม่ตกหล่น (Lossless Cleaning Audit)</h2>
+          </div>
+          <div class="mono muted" id="cleaningSizeCompare">—</div>
+        </div>
+        <div id="cleaningMetrics" class="mini-stat-grid"></div>
+      </div>
+
+      <div class="chart-grid-2">
+        <article class="card chart-card">
+          <div class="card-head">
+            <h3>จำนวนเรคอร์ดรายชุดข้อมูล (P01–P20)</h3>
+            <p class="muted">สเกลลอการิทึม/แท่งเปรียบเทียบตั้งแต่ P05 (112 แถว) จนถึง P04 (19.99 ล้านแถว)</p>
+          </div>
+          <div id="chartOverviewRows" class="chart-box"></div>
+        </article>
+        <article class="card chart-card">
+          <div class="card-head">
+            <h3>สัดส่วนเรคอร์ดตามโดเมนข้อมูล</h3>
+            <p class="muted">รวม 20 โดเมนจากชุดฝึกซ้อมทั้งหมด</p>
+          </div>
+          <div id="chartOverviewDomains" class="chart-box"></div>
+        </article>
+      </div>
+
+      <section class="card">
+        <div class="toolbar">
+          <div>
+            <h2>ดัชนีชุดข้อมูลฝึกซ้อมทั้งหมด (20 ชุด)</h2>
+            <p class="muted">คลิกที่การ์ดชุดข้อมูลใดก็ได้เพื่อเปิดกราฟวิเคราะห์เชิงลึกและ Schema</p>
+          </div>
+          <div class="toolbar-controls">
+            <input id="searchInput" class="input" type="search" placeholder="ค้นหารหัส, ชื่อชุดข้อมูล, หรือโดเมน..." />
+            <select id="domainFilter" class="select">
+              <option value="ALL">ทุกโดเมน</option>
+            </select>
+            <select id="sortSelect" class="select">
+              <option value="code">เรียงตามรหัส (P01–P20)</option>
+              <option value="rows_desc">เรียงตามจำนวนแถว (มาก→น้อย)</option>
+              <option value="size_desc">เรียงตามขนาดไฟล์ (มาก→น้อย)</option>
+            </select>
+          </div>
+        </div>
+        <div id="datasetCardsGrid" class="dataset-grid"></div>
+      </section>
+    </section>
+
+    <!-- TAB 2: EXPLORER -->
+    <section id="tab-explorer" class="tab-panel">
+      <div class="card selector-card">
+        <div class="selector-head">
+          <span class="muted">เลือกชุดข้อมูล:</span>
+          <span id="explorerQuickTitle" class="mono bold"></span>
+        </div>
+        <div id="datasetPillBar" class="pill-bar"></div>
+      </div>
+
+      <div id="explorerBody">
+        <div class="loading-box">กำลังโหลดข้อมูลชุดฝึกซ้อม...</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RULES & RECONCILIATION -->
+    <section id="tab-rules" class="tab-panel">
+      <article class="card">
+        <div class="card-head">
+          <h2>การตรวจสอบความสอดคล้องของเอกสาร 3 แหล่ง</h2>
+          <p class="muted">เทียบระหว่าง skill59-practice-index.pdf (20 ธ.ค. 2569), README_P07-P20.md และไฟล์ข้อมูลจริงใน data/ &amp; data_cleaned/</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ประเด็นตรวจสอบ</th>
+                <th>skill59-practice-index.pdf</th>
+                <th>README_P07-P20.md</th>
+                <th>ไฟล์จริง &amp; ไฟล์คลีน</th>
+                <th>ข้อสรุปเพื่อใช้งาน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ความครอบคลุม</strong></td>
+                <td>ระบุครบ P01–P20 (20 ชุด)</td>
+                <td>ระบุเฉพาะ P07–P20 (14 ชุด)</td>
+                <td>มีครบ P01–P20 (20 ไฟล์)</td>
+                <td>ดูรายละเอียด P01–P06 จากแท็บเจาะลึกหรือ DATA_ANALYSIS_SUMMARY.md</td>
+              </tr>
+              <tr>
+                <td><strong>ชุดข้อมูล P20</strong></td>
+                <td>UCI Census-Income (KDD) · 299,285 แถว</td>
+                <td>ระบุเป็น USPTO PatentsView (ยังไม่มี)</td>
+                <td>P20.csv เป็น UCI Census-Income (KDD) 299,285 × 42</td>
+                <td>ยึดตาม PDF ฉบับ 20 ธ.ค. 2569 และไฟล์ P20.csv จริง</td>
+              </tr>
+              <tr>
+                <td><strong>ความตรงกันของจำนวนแถว</strong></td>
+                <td>P01–P03, P06–P20 ระบุจำนวนชัด; P04–P05 ตามตัวกรอง</td>
+                <td>P07–P19 ระบุ แถว × คอลัมน์</td>
+                <td>ตรงกับ PDF 100% ทุกชุด; P04 = 19,988,450; P05 = 112</td>
+                <td>หลังคลีนคงจำนวนแถวเดิม 38,771,228 แถวครบถ้วน (ส่วนต่าง 0)</td>
+              </tr>
+              <tr>
+                <td><strong>การตั้งชื่อไฟล์</strong></td>
+                <td>ไม่ระบุชื่อไฟล์</td>
+                <td>ชื่อยาว (เช่น P07_nyc_311_2025_01_01_to_19.csv)</td>
+                <td>ชื่อสั้น P01.xlsx / P02.csv–P20.csv (คลีนเป็น P01–P20.csv)</td>
+                <td>ใช้ชื่อสั้น P01.csv–P20.csv จาก data_cleaned/ สำหรับวิเคราะห์</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>จุดควรระวังด้านคุณภาพข้อมูลและรหัสพิเศษ (Data Quality Cheat Sheet)</h2>
+          <p class="muted">สิ่งที่สคริปต์คลีนปรับมาตรฐานให้แล้ว และข้อควรระวังเมื่อนำไปวิเคราะห์ต่อ</p>
+        </div>
+        <div class="caution-grid">
+          <div class="caution-item">
+            <h4>P01.csv — แปลงจาก .xlsx &amp; Serial Date</h4>
+            <p>แปลงจากไฟล์ Excel เป็น CSV UTF-8, แปลง <code>InvoiceDate</code> เป็น ISO-8601 และแก้ float noise ของ <code>UnitPrice</code> (เช่น <code>2.5499999999999998 → 2.55</code>) ควรระวัง <code>InvoiceNo</code> ที่ขึ้นต้นด้วย <code>C</code> (รายการคืนสินค้า)</p>
+          </div>
+          <div class="caution-item">
+            <h4>P02.csv — Headerless CSV ต้นฉบับ</h4>
+            <p>ไฟล์ดิบไม่มีหัวตาราง ทำให้แถวแรก (<code>320000</code> ปอนด์) เสี่ยงหายหากโหลดผิดพลาด ไฟล์คลีนเติมชื่อคอลัมน์มาตรฐาน 16 คอลัมน์ให้แล้ว</p>
+          </div>
+          <div class="caution-item">
+            <h4>P05.csv — ชื่อคอลัมน์ซ้ำ TIME_PERIOD</h4>
+            <p>ต้นฉบับมีชื่อ <code>TIME_PERIOD</code> ซ้ำ 2 คอลัมน์ ไฟล์คลีนเปลี่ยนคอลัมน์ที่ 17 เป็น <code>TIME_PERIOD_LABEL</code> เพื่อให้โหลดเข้า DataFrame/SQL ได้ไม่ชนกัน</p>
+          </div>
+          <div class="caution-item">
+            <h4>P06.csv — อัญประกาศเดี่ยว ' นำหน้ารหัส</h4>
+            <p>ถอดเครื่องหมาย <code>'</code> หน้า <code>Area Code (M49)</code> และ <code>Item Code (CPC)</code> ออก 8,418,220 เซลล์ แต่ยังรักษาเลข <code>0</code> นำหน้า เช่น <code>004</code>, <code>01371</code> ไว้ครบ</p>
+          </div>
+          <div class="caution-item">
+            <h4>P11, P17, P19 — ค่าที่ห้ามแปลงเป็น Null</h4>
+            <p>คงรหัส <code>-1</code> ใน P11 (รหัส STATS19), คง <code>"None"</code> ใน P17 (หมวดหมู่จริง) และคง <code>"NA"</code>/<code>"null"</code> ใน P19 <code>page_title</code> (ชื่อบทความ Wikipedia จริง)</p>
+          </div>
+          <div class="caution-item">
+            <h4>P13, P20 — ตัวแทนค่าว่าง "NA" และ "?"</h4>
+            <p>แปลง <code>"NA"</code> (74,027 เซลล์ใน P13 และ 1,279 ใน P20) รวมถึง <code>"?"</code> (624,096 เซลล์ใน P20) เป็นช่องว่างมาตรฐาน <code>""</code> โดยไม่เติม <code>0</code></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>ตารางตรวจสอบการคลีนครบทุกไฟล์ (Lossless Cleaning Audit P01–P20)</h2>
+          <p class="muted">ตรวจสอบยืนยันจำนวนแถวนำเข้า = จำนวนแถวส่งออกทุกชุด</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="auditTable">
+            <thead>
+              <tr>
+                <th>รหัส</th>
+                <th>ไฟล์ต้นฉบับ → คลีน</th>
+                <th class="num">ขนาดก่อน → หลัง</th>
+                <th class="num">แถวก่อน → หลัง</th>
+                <th class="num">ส่วนต่าง</th>
+                <th class="num">คอลัมน์</th>
+                <th class="num">Trim</th>
+                <th class="num">NA/? → ""</th>
+                <th class="num">แปลงรูปแบบ</th>
+                <th>สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>รายการ 59 | ทักษะการวิเคราะห์ข้อมูล ระดับ ปวช. · ฉบับปรับปรุง 20 ธันวาคม 2569</span>
+      <span>โปรดตรวจเงื่อนไขการใช้ข้อมูลและให้เครดิตแหล่งต้นทางเมื่อนำข้อมูลไปใช้</span>
+    </div>
+  </footer>
+</body>
+</html>

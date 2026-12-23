@@ -1,0 +1,6 @@
+data/
+data_cleaned/
+scripts/
+*.pdf
+*.md
+.git/
