@@ -91,7 +91,6 @@
           <button class="nav-tab" data-tab="explorer" type="button">วิเคราะห์รายชุดข้อมูล (P01–P20)</button>
           <button class="nav-tab" data-tab="rules" type="button">มาตรฐานคุณภาพ &amp; ขั้นตอน</button>
           <button class="nav-tab" data-tab="manual" type="button">คู่มือการใช้งาน</button>
-          <button class="nav-tab" data-tab="slides" type="button">สไลด์นำเสนอ (10 หน้า)</button>
         </div>
       </nav>
     </header>
@@ -375,7 +374,7 @@ python "C:\Ai udon\scripts\build_dashboard_data.py"
             <div class="info-step">
               <div class="info-num">ขั้นตอน 04</div>
               <h3>ตรวจสอบและนำเสนอ</h3>
-              <p>ใช้งานออนไลน์บน Vercel ด้วยบัญชี <code>judge / skill59</code> พร้อมสไลด์ 10 หน้าในระบบและไฟล์รันสำรอง <code>run_local.bat</code></p>
+              <p>ใช้งานออนไลน์บน Vercel ด้วยบัญชี <code>judge / skill59</code> พร้อมชุดสไลด์นำเสนอแยกไฟล์ PDF และไฟล์รันสำรอง <code>run_local.bat</code></p>
               <span class="pill pill-success">พร้อมตรวจประเมินจริง</span>
             </div>
           </div>
@@ -395,25 +394,6 @@ python "C:\Ai udon\scripts\build_dashboard_data.py"
             </div>
           </div>
         </article>
-      </section>
-
-      <!-- TAB 5: PRESENTATION DECK -->
-      <section id="tab-slides" class="tab-panel">
-        <article class="card slides-toolbar no-print">
-          <div class="slides-controls">
-            <button id="prevSlideBtn" class="btn-outline-dark" type="button">← สไลด์ก่อนหน้า</button>
-            <span id="slideCounter" class="mono bold">สไลด์ 1 / 10</span>
-            <button id="nextSlideBtn" class="btn-outline-dark" type="button">สไลด์ถัดไป →</button>
-          </div>
-          <div class="slides-controls">
-            <span class="pill pill-neutral">เวลาการนำเสนอ (5–10 นาที): <strong id="timerDisplay" class="mono">00:00</strong></span>
-            <button id="timerToggleBtn" class="btn-chip" type="button">เริ่มจับเวลา</button>
-            <button id="timerResetBtn" class="btn-chip" type="button">รีเซ็ตเวลา</button>
-            <button id="printSlidesBtn" class="btn-primary" type="button">พิมพ์สไลด์ 10 หน้า (PDF)</button>
-          </div>
-        </article>
-
-        <div id="slidesContainer" class="slides-container"></div>
       </section>
     </main>
 

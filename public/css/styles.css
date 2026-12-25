@@ -667,55 +667,6 @@ code {
 .info-step p { margin: 0; font-size: 0.86rem; color: var(--muted); flex: 1; }
 .info-arrow { display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 700; color: var(--accent); }
 
-/* Presentation Slides */
-.slides-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.slides-controls { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
-
-.slide-deck {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: 10px;
-  padding: 2rem;
-  min-height: 450px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
-.slide-deck.hidden-slide { display: none; }
-.slide-kicker { font-size: 0.82rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
-.slide-title { margin: 0.25rem 0 0; font-size: clamp(1.3rem, 2.3vw, 1.8rem); line-height: 1.28; }
-
-.slide-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 0.75rem;
-}
-
-.slide-box {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.05rem;
-}
-
-.slide-box h4 { margin: 0 0 0.45rem; color: var(--accent); font-size: 0.96rem; }
-.slide-box ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.92rem; }
-.slide-chart-box { width: 100%; height: 230px; margin-top: 0.65rem; }
-
-.slide-footer {
-  border-top: 1px solid var(--border);
-  padding-top: 0.75rem;
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
 .loading-box { text-align: center; padding: 3rem; color: var(--muted); }
 
 .spinner {
@@ -745,7 +696,7 @@ code {
 @media (max-width: 1080px) {
   .kpi-grid, .dataset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mini-stat-grid, .caution-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .chart-grid-2, .slide-grid { grid-template-columns: 1fr; }
+  .chart-grid-2 { grid-template-columns: 1fr; }
   .infographic-flow { grid-template-columns: 1fr; }
   .info-arrow { transform: rotate(90deg); }
 }
@@ -761,6 +712,5 @@ code {
   .no-print, .login-gate { display: none !important; }
   .app-shell { display: block !important; }
   body { background: #ffffff; color: #000000; }
-  .card, .slide-deck { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
-  .slide-deck.hidden-slide { display: flex !important; page-break-after: always; margin-bottom: 1.5rem; }
+  .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
 }

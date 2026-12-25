@@ -9,9 +9,6 @@ const state = {
   activeTab: "overview",
   selectedCode: "P01",
   charts: [],
-  currentSlide: 0,
-  timerSec: 0,
-  timerId: null,
   perf: {
     initLoadMs: 0,
     lastFetchMs: 0,
@@ -808,244 +805,6 @@ function renderAuditTable() {
   });
 }
 
-// --- Presentation Slides (10 Slides — Criteria 3.5.7 - 3.5.8) ---
-
-function buildSlidesContent() {
-  const ov = state.overview;
-  if (!ov) return [];
-  const t = ov.totals;
-  const top3 = [...ov.datasets].sort((a, b) => b.rows - a.rows).slice(0, 3);
-  return [
-    {
-      kicker: "สไลด์ 1 / 10 · Title & Goal",
-      title: "ระบบวิเคราะห์และสำรวจคุณภาพชุดข้อมูล P01–P20 (รายการ 59 | ระดับ ปวช.)",
-      leftTitle: "ปัญหาและเป้าหมายหลัก (Problem & Goal)",
-      leftBullets: [
-        "ชุดข้อมูลฝึกซ้อม 20 ชุดมีขนาดรวมถึง 7.99 GB (38,771,228 แถว) และมีปัญหาคุณภาพหลายรูปแบบ",
-        "เป้าหมาย: จัดเตรียมและคลีนข้อมูลให้ครบ 100% (ไม่ตกหล่นแม้แต่แถวเดียว)",
-        "สร้างเว็บแดชบอร์ดออนไลน์ที่โหลดเร็ว วิเคราะห์สถิติเชิงลึก และตรวจสอบย้อนกลับได้ทุกตัวเลข",
-      ],
-      rightTitle: "ขอบเขตและเวอร์ชันข้อมูล",
-      rightBullets: [
-        `อ้างอิงดัชนีฉบับปรับปรุง ${ov.pdf_updated} (P01–P20)`,
-        `ข้อมูล ณ ${ov.data_cutoff || "2026-12-23"}`,
-        "สถาปัตยกรรม: Python Streaming Pipeline + Vercel Static Edge Dashboard",
-      ],
-    },
-    {
-      kicker: "สไลด์ 2 / 10 · Data Profiling & National Quality Gate",
-      title: "ตรวจสุขภาพข้อมูลดิบ 4 มิติพบความผิดปกติเชิงโครงสร้างใน 8 จุดสำคัญ",
-      leftTitle: "ปัญหาที่ตรวจพบในไฟล์ดิบ (Before)",
-      leftBullets: [
-        "P02.csv ไม่มีแถวหัวตาราง (เสี่ยงเสียข้อมูลราคาบ้านแถวแรก £320,000)",
-        "P05.csv มีชื่อคอลัมน์ซ้ำ TIME_PERIOD สองตำแหน่ง",
-        "P01.xlsx เก็บวันที่เป็นเลขทศนิยม Excel Serial และ UnitPrice มี Float Noise",
-        "P06.csv มีอัญประกาศ ' นำหน้ารหัส M49/CPC และ P13/P20 ใช้ 'NA' กับ '?'",
-      ],
-      rightTitle: "การจำแนกค่าห้ามแปลง (Safeguards)",
-      rightBullets: [
-        "P11.csv: รหัส -1 เป็นค่ามาตรฐาน STATS19",
-        "P17.csv: ค่า 'None' ใน guards/steward เป็นหมวดหมู่จริง",
-        "P19.csv: ชื่อหน้า Wikipedia 'NA'/'NaN'/'null' เป็นบทความจริง",
-        "P20.csv: ยืนยันตรงกับ PDF (UCI Census-Income KDD) ต่างจาก README เก่า",
-      ],
-    },
-    {
-      kicker: "สไลด์ 3 / 10 · Method & Lossless Cleaning Pipeline",
-      title: "ออกแบบ Pipeline คลีนข้อมูลแบบ Streaming คงเรคอร์ดครบ 38,771,228 แถว (ส่วนต่าง 0)",
-      leftTitle: "กระบวนการคลีนอัตโนมัติ (clean_datasets.py)",
-      leftBullets: [
-        `ตัดช่องว่างหัว-ท้ายเซลล์ ${fmtNum(t.cells_trimmed)} เซลล์ และแปลง NA/? รวม ${fmtNum(t.na_normalized + t.qmarks_normalized)} เซลล์`,
-        `ถอดเครื่องหมาย ' หน้าโค้ด P06 จำนวน ${fmtNum(t.apostrophes_stripped)} เซลล์โดยคงเลข 0 นำหน้า`,
-        `แปลงวันที่ ISO-8601 (${fmtNum(t.dates_converted)} แถว) และแก้ Float Noise (${fmtNum(t.floats_formatted)} เซลล์) ใน P01`,
-      ],
-      rightTitle: "การพิสูจน์ผล Before → After",
-      rightBullets: [
-        `นำเข้า ${fmtNum(t.rows_in)} แถว = ส่งออก ${fmtNum(t.rows_out)} แถว (PASS 20/20 ไฟล์)`,
-        "ไม่เติมค่าหายเป็น 0 เพื่อไม่ให้บิดเบือนค่า Mean/Median",
-        `ความสมบูรณ์เฉลี่ยหลังคลีน ${t.avg_completeness_pct}% และ malformed_rows = 0`,
-      ],
-    },
-    {
-      kicker: "สไลด์ 4 / 10 · Portfolio Scale & Architecture",
-      title: "ย่อข้อมูลวิเคราะห์ 7.97 GB เหลือ JSON ประสิทธิภาพสูง โหลดไวระดับมิลลิวินาที",
-      leftTitle: "ความท้าทายด้านขนาดข้อมูล",
-      leftBullets: [
-        `3 ชุดใหญ่สุด: ${top3[0].code} (${fmtNum(top3[0].rows)}), ${top3[1].code} (${fmtNum(top3[1].rows)}), ${top3[2].code} (${fmtNum(top3[2].rows)})`,
-        "การส่งไฟล์ CSV 6.07 GB ผ่านเว็บเบราว์เซอร์โดยตรงทำให้หน้าเว็บค้าง",
-        "แก้ปัญหาด้วยสคริปต์ build_dashboard_data.py คำนวณ 100% ของแถวล่วงหน้า",
-      ],
-      rightTitle: "ผลลัพธ์ด้านประสิทธิภาพ (เกณฑ์ 3.5.6)",
-      rightBullets: [
-        "ขนาดแพ็กเกจเว็บทั้งหมดไม่ถึง 500 KB และ Lazy-load รายชุดข้อมูล",
-        "Initial Load (TTI) < 1 วินาที และการกรอง/สลับชุดข้อมูล < 10 มิลลิวินาที",
-        "พร้อม Telemetry แสดงเวลาทำงานจริงบนแถบด้านบนของเว็บ",
-      ],
-    },
-    {
-      kicker: "สไลด์ 5 / 10 · Findings 1 (Finance & Commerce)",
-      title: "P04 & P01: ข้อร้องเรียนเครดิตโตต่อเนื่องและยอดขายค้าปลีกพีคไตรมาส 4",
-      leftTitle: "P04 — CFPB Complaints (19,988,450 แถว)",
-      leftBullets: [
-        "ปัญหา Credit Reporting ครองสัดส่วนข้อร้องเรียนหลักในสถาบันการเงินยักษ์ใหญ่",
-        "อัตราตอบกลับทันเวลาสูง แต่ยังมีกลุ่มล่าช้าเป็น Outliers ในระยะเวลาส่งต่อ",
-        "ข้อแนะนำ: ตั้งระบบคัดกรองอัตโนมัติและติดตาม SLA รายบริษัท",
-      ],
-      rightTitle: "P01 — UCI Online Retail (541,909 แถว)",
-      rightBullets: [
-        "ยอดขายพุ่งสูงสุดในเดือน พ.ย. 2011 และตลาด UK ครองสัดส่วนหลัก",
-        "พบรายการคืนสินค้า (Qty < 0) ~1.96% และบิลไม่มี CustomerID 24.93%",
-        "ข้อแนะนำ: แยกวิเคราะห์รายการคืนสินค้าและปรับปรุงการเก็บ CustomerID",
-      ],
-    },
-    {
-      kicker: "สไลด์ 6 / 10 · Findings 2 (Transport & Urban Operations)",
-      title: "P07, P08 & P09: ปัจจัยฤดูกาลและดีเลย์ลูกโซ่กำหนดภาระงานบริการเมืองและการบิน",
-      leftTitle: "P07 NYC 311 & P09 Yellow Taxi (ม.ค. 2025)",
-      leftBullets: [
-        "NYC 311: คำร้อง HEAT/HOT WATER สูงสุดในเดือน ม.ค. ปิดงานแล้ว >99%",
-        "Yellow Taxi: อุปสงค์พีคช่วงเย็น-ค่ำ และบัตรเครดิตเป็นช่องทางจ่ายหลัก",
-        "ข้อแนะนำ: จัดกำลังเจ้าหน้าที่/รถตามช่วงเวลาและฤดูกาล",
-      ],
-      rightTitle: "P08 — BTS On-Time Performance (539,747 เที่ยวบิน)",
-      rightBullets: [
-        "DepDelay กับ ArrDelay สัมพันธ์สูงมาก (r > 0.9)",
-        "LateAircraftDelay และ CarrierDelay เป็นสาเหตุหลักของความล่าช้าสะสม",
-        "ข้อแนะนำ: เพิ่ม Turnaround Buffer ในสนามบิน Hub และแยกเที่ยวบินยกเลิก (3.02%)",
-      ],
-    },
-    {
-      kicker: "สไลด์ 7 / 10 · Findings 3 (Environment & Energy)",
-      title: "P13 & P15: มลพิษ PM2.5 ปักกิ่งและโหลดไฟฟ้าลอนดอนผันผวนแรงตามฤดูหนาว",
-      leftTitle: "P13 — Beijing Air Quality (12 สถานี)",
-      leftBullets: [
-        "PM2.5 เฉลี่ย ~79.8 µg/m³ แต่ P95 สูงถึงระดับวิกฤตในฤดูหนาว (พ.ย.–ก.พ.)",
-        "สัมพันธ์เชิงบวกสูงกับ PM10/CO และผกผันกับความเร็วลม (WSPM)",
-        "ข้อแนะนำ: แจ้งเตือนสุขภาพล่วงหน้าและใช้ Time-series Interpolation เติมค่า NA",
-      ],
-      rightTitle: "P15 — London Smart Meter (29 ครัวเรือน)",
-      rightBullets: [
-        "ค่าใช้ไฟเฉลี่ยพุ่งสูงช่วง ธ.ค.–ม.ค. จากความต้องการทำความร้อน",
-        "แต่ละครัวเรือนใช้ไฟต่างกันมาก (ต้องแยกกลุ่มก่อนพยากรณ์)",
-        "ข้อแนะนำ: จัดการคีย์เวลาซ้ำจากต้นทางและรณรงค์ลด Peak Load ฤดูหนาว",
-      ],
-    },
-    {
-      kicker: "สไลด์ 8 / 10 · Findings 4 (Outliers, Correlation & Skewness)",
-      title: "การใช้ค่ามัธยฐาน (Median) และ IQR จำเป็นสำหรับข้อมูลเบ้ขวาใน P02, P17, P19, P20",
-      leftTitle: "บทเรียนจาก Histogram & Boxplot",
-      leftBullets: [
-        "P02 ราคาบ้าน / P19 Pageviews มีการกระจายแบบ Long-Tail (Mean สูงกว่า Median มาก)",
-        "P14 Storm Events ความเสียหายกระจุกในพายุใหญ่ไม่กี่เหตุการณ์",
-        "P20 Census-Income: คลาส >$50K มีเพียง 6.2% (Imbalanced Class)",
-      ],
-      rightTitle: "แนวทางปฏิบัติทางสถิติที่ถูกต้อง",
-      rightBullets: [
-        "รายงาน Median ± IQR และ P95 ควบคู่ Mean เสมอ",
-        "ตรวจ Outliers ด้วยทั้ง IQR และ |Z-score| > 3 แต่ไม่ลบข้อมูลจริงออกโดยพลการ",
-        "ใช้ instance_weight (P20) และ Class Weighting (P16) ในงานสร้างโมเดล",
-      ],
-    },
-    {
-      kicker: "สไลด์ 9 / 10 · System Usability & Verification",
-      title: "แดชบอร์ดออกแบบตามหลัก Overview → Detail พร้อมคู่มือและแผนสำรองออฟไลน์",
-      leftTitle: "ความพร้อมใช้งาน (Criteria 3.5.4 – 3.5.5)",
-      leftBullets: [
-        "ยืนยันตัวตนด้วยบัญชีกรรมการ (judge / skill59) ก่อนใช้งานจริง",
-        "มี Breadcrumb, ปุ่มรีเซ็ตตัวกรองเมื่อไม่พบข้อมูล และ Dark Mode",
-        "ส่งออกได้ทั้ง Sample CSV (50 แถว), Data Dictionary CSV และพิมพ์รายงาน PDF",
-      ],
-      rightTitle: "แผนสำรองและการตรวจสอบ",
-      rightBullets: [
-        "โฮสต์ออนไลน์บน Vercel (Auto-deploy จาก GitHub main branch)",
-        "มีสคริปต์ run_local.bat / run_local.ps1 รันสำรองได้ทันทีแม้ไม่มีเน็ต",
-        "ทดสอบ HTTP 200 ครบทุกไฟล์และ Render DOM ผ่านเบราว์เซอร์จริงแล้ว",
-      ],
-    },
-    {
-      kicker: "สไลด์ 10 / 10 · Actionable Recommendations & Q&A",
-      title: "ข้อเสนอแนะเชิงปฏิบัติการและแผนขยายผลในอนาคต",
-      leftTitle: "ข้อเสนอแนะตามเจ้าของงานและกรอบเวลา",
-      leftBullets: [
-        "[ระยะสั้น 1–2 สัปดาห์] ทีมข้อมูล: ใช้ Data Dictionary และ Sample CSV เป็นมาตรฐาน Pipeline ทุกชุด",
-        "[ระยะกลาง 1–3 เดือน] ฝ่ายปฏิบัติการ: ตั้ง KPI แจ้งเตือนตาม P95 ใน P04, P07, P08 และ PM2.5 (P13)",
-        "[ระยะยาว 3–6 เดือน] ทีมวิเคราะห์: ต่อยอดโมเดลทำนายดีเลย์ (P08) และจำแนกรายได้ (P20)",
-      ],
-      rightTitle: "สรุปจุดเด่นพร้อมตอบคำถามคณะกรรมการ (Q&A)",
-      rightBullets: [
-        "0 แถวตกหล่นจาก 38,771,228 แถว (ตรวจสอบย้อนกลับได้ 100%)",
-        "สถิติครบ Mean/Median/Std/IQR/P95 + Histogram + Boxplot + Correlation ทั้ง 20 ชุด",
-        "พร้อมสาธิตสดทุกฟังก์ชันบนหน้าแดชบอร์ดจริง",
-      ],
-    },
-  ];
-}
-
-async function renderSlides() {
-  const slides = buildSlidesContent();
-  const container = document.getElementById("slidesContainer");
-  if (!slides.length) return;
-
-  const slideChartIndices = new Set([2, 3, 4, 5, 6, 7]);
-  container.innerHTML = slides.map((s, idx) => `
-    <article class="slide-deck ${idx === state.currentSlide ? "" : "hidden-slide"}" data-slide-idx="${idx}">
-      <div>
-        <div class="slide-kicker">${escapeHtml(s.kicker)}</div>
-        <h2 class="slide-title">${escapeHtml(s.title)}</h2>
-      </div>
-      <div class="slide-grid">
-        <div class="slide-box">
-          <h4>${escapeHtml(s.leftTitle)}</h4>
-          <ul>${s.leftBullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
-        </div>
-        <div class="slide-box">
-          <h4>${escapeHtml(s.rightTitle)}</h4>
-          <ul>${s.rightBullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
-          ${slideChartIndices.has(idx) ? `<div id="slideChart_${idx}" class="slide-chart-box"></div>` : ""}
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>รายการ 59 | ทักษะการวิเคราะห์ข้อมูล ระดับ ปวช. (ข้อมูล P01–P20 · ณ ${escapeHtml(state.overview?.data_cutoff || "2026-12-23")})</span>
-        <span>ตัวเลขและกราฟซิงก์ตรงกับไฟล์ data_cleaned/ (38,771,228 แถว)</span>
-      </div>
-    </article>
-  `).join("");
-  document.getElementById("slideCounter").textContent = `สไลด์ ${state.currentSlide + 1} / ${slides.length}`;
-
-  // Render live evidence chart on active slide (Criteria 3.5.7.3.1 & 3.5.7.4)
-  const idx = state.currentSlide;
-  const dom = document.getElementById(`slideChart_${idx}`);
-  if (!dom) return;
-
-  const t = state.overview.totals;
-  if (idx === 2) {
-    renderEChart(dom, buildChartOption({
-      type: "bar",
-      categories: ["Trim", "NA→\"\"", "?→\"\"", "ถอด ' (P06)", "ISO Dates", "Float Fix"],
-      series: [{ name: "เซลล์ที่ปรับมาตรฐาน", data: [t.cells_trimmed, t.na_normalized, t.qmarks_normalized, t.apostrophes_stripped, t.dates_converted, t.floats_formatted] }],
-    }));
-  } else if (idx === 3) {
-    const top6 = [...state.overview.datasets].sort((a, b) => b.rows - a.rows).slice(0, 6).reverse();
-    renderEChart(dom, buildChartOption({
-      type: "horizontalBar",
-      categories: top6.map((d) => `${d.code} (${d.name.slice(0, 16)})`),
-      series: [{ name: "จำนวนแถว", data: top6.map((d) => d.rows) }],
-    }));
-  } else if (idx === 4) {
-    const p04 = await fetchDatasetDetail("P04");
-    renderEChart(dom, buildChartOption(p04.charts[0]));
-  } else if (idx === 5) {
-    const p08 = await fetchDatasetDetail("P08");
-    renderEChart(dom, buildChartOption(p08.charts[1]));
-  } else if (idx === 6) {
-    const p13 = await fetchDatasetDetail("P13");
-    renderEChart(dom, buildChartOption(p13.stratified_chart || p13.charts[0]));
-  } else if (idx === 7) {
-    const p20 = await fetchDatasetDetail("P20");
-    renderEChart(dom, buildChartOption(p20.stratified_chart || p20.charts[0]));
-  }
-}
-
 // --- 3-Run Performance Benchmark (Criterion 3.5.6) & System State Tester (Criterion 3.5.4.2) ---
 
 function medianOf3(arr) {
@@ -1162,37 +921,6 @@ function openStatePreviewDrawer() {
   });
 }
 
-function moveSlide(delta) {
-  const total = 10;
-  state.currentSlide = Math.max(0, Math.min(total - 1, state.currentSlide + delta));
-  renderSlides();
-}
-
-function toggleTimer() {
-  const btn = document.getElementById("timerToggleBtn");
-  if (state.timerId) {
-    clearInterval(state.timerId);
-    state.timerId = null;
-    btn.textContent = "เริ่มจับเวลาต่อ";
-  } else {
-    btn.textContent = "หยุดชั่วคราว";
-    state.timerId = setInterval(() => {
-      state.timerSec += 1;
-      const m = String(Math.floor(state.timerSec / 60)).padStart(2, "0");
-      const s = String(state.timerSec % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
-    }, 1000);
-  }
-}
-
-function resetTimer() {
-  if (state.timerId) clearInterval(state.timerId);
-  state.timerId = null;
-  state.timerSec = 0;
-  document.getElementById("timerDisplay").textContent = "00:00";
-  document.getElementById("timerToggleBtn").textContent = "เริ่มจับเวลา";
-}
-
 // --- Navigation & Auth ---
 
 function switchTab(tabName) {
@@ -1207,7 +935,6 @@ function switchTab(tabName) {
   disposeCharts();
   if (tabName === "overview") renderOverview();
   else if (tabName === "explorer") renderExplorer(state.selectedCode);
-  else if (tabName === "slides") renderSlides();
 }
 
 function openDatasetExplorer(code) {
@@ -1244,7 +971,7 @@ function applyHashRoute() {
       return;
     }
   }
-  if (["rules", "manual", "slides", "explorer"].includes(hash)) {
+  if (["rules", "manual", "explorer"].includes(hash)) {
     switchTab(hash);
     return;
   }
@@ -1320,23 +1047,11 @@ async function bootstrap() {
 
   document.getElementById("printCurrentBtn").addEventListener("click", () => window.print());
   document.getElementById("printManualBtn").addEventListener("click", () => window.print());
-  document.getElementById("printSlidesBtn").addEventListener("click", () => window.print());
-
-  document.getElementById("prevSlideBtn").addEventListener("click", () => moveSlide(-1));
-  document.getElementById("nextSlideBtn").addEventListener("click", () => moveSlide(1));
-  document.getElementById("timerToggleBtn").addEventListener("click", toggleTimer);
-  document.getElementById("timerResetBtn").addEventListener("click", resetTimer);
 
   document.getElementById("openBenchmarkBtn").addEventListener("click", runThreeRunBenchmark);
   document.getElementById("testStateBannerBtn").addEventListener("click", openStatePreviewDrawer);
   document.getElementById("closeQaDrawerBtn").addEventListener("click", () => {
     document.getElementById("qaDrawer").hidden = true;
-  });
-
-  window.addEventListener("keydown", (e) => {
-    if (state.activeTab !== "slides" || document.getElementById("appShell").hidden) return;
-    if (e.key === "ArrowRight") moveSlide(1);
-    else if (e.key === "ArrowLeft") moveSlide(-1);
   });
 
   window.addEventListener("hashchange", () => {
