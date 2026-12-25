@@ -1,6 +1,6 @@
 const ACCOUNTS = {
-  judge: { password: "skill59", roleLabel: "👤 กรรมการตัดสิน (Judge)" },
-  analyst: { password: "skill59", roleLabel: "📊 นักวิเคราะห์ข้อมูล (Analyst)" },
+  judge: { password: "skill59", roleLabel: "คณะกรรมการตัดสิน (Judge)" },
+  analyst: { password: "skill59", roleLabel: "นักวิเคราะห์ข้อมูล (Analyst)" },
 };
 
 const state = {
@@ -61,10 +61,10 @@ function updateTelemetryDisplay() {
   if (!el) return;
   const p = state.perf;
   el.textContent =
-    `Initial Load (TTI): ${p.initLoadMs.toFixed(0)} ms | ` +
-    `JSON Fetch: ${p.lastFetchMs.toFixed(1)} ms | ` +
-    `Chart Render: ${p.lastRenderMs.toFixed(1)} ms | ` +
-    `Filter Latency: ${p.lastFilterMs.toFixed(1)} ms`;
+    `เวลาโหลดหน้าแรก: ${p.initLoadMs.toFixed(0)} ms | ` +
+    `ดึงข้อมูล: ${p.lastFetchMs.toFixed(1)} ms | ` +
+    `แสดงผลกราฟ: ${p.lastRenderMs.toFixed(1)} ms | ` +
+    `กรองข้อมูล: ${p.lastFilterMs.toFixed(1)} ms`;
 }
 
 function disposeCharts() {
@@ -480,9 +480,9 @@ async function renderExplorer(code) {
         </div>
         <div id="dsChart_${idx}" class="chart-box"></div>
         <div class="narrative-box">
-          <div><strong>What:</strong> ${escapeHtml(c.what || "")}</div>
-          <div><strong>So What:</strong> ${escapeHtml(c.so_what || "")}</div>
-          <div><strong>Now What:</strong> ${escapeHtml(c.now_what || "")}</div>
+          <div class="nar-row"><span class="nar-tag">สิ่งที่พบ</span><span>${escapeHtml(c.what || "")}</span></div>
+          <div class="nar-row"><span class="nar-tag">ความหมาย</span><span>${escapeHtml(c.so_what || "")}</span></div>
+          <div class="nar-row"><span class="nar-tag">แนวทางต่อ</span><span>${escapeHtml(c.now_what || "")}</span></div>
         </div>
       </article>
     `).join("");
@@ -491,14 +491,14 @@ async function renderExplorer(code) {
     const histHtml = histSpecs.map((st, idx) => `
       <article class="card chart-card">
         <div class="card-head">
-          <h3>Histogram การกระจายตัว: <code>${escapeHtml(st.name)}</code> (${escapeHtml(st.unit)})</h3>
-          <p class="muted">${st.hist_clipped_p1_p99 ? "แสดงช่วง P01–P99 เพื่อไม่ให้ Outlier สุดขั้วบดบังการกระจาย" : "แสดงครบทุกช่วงข้อมูล"} · Median = ${st.median.toLocaleString()} | IQR = ${st.iqr.toLocaleString()}</p>
+          <h3>กราฟการกระจายความถี่ (Histogram): <code>${escapeHtml(st.name)}</code> (${escapeHtml(st.unit)})</h3>
+          <p class="muted">${st.hist_clipped_p1_p99 ? "แสดงช่วง P01–P99 เพื่อไม่ให้ค่าสุดขั้วบดบังการกระจายตัว" : "แสดงครบทุกช่วงข้อมูล"} · มัธยฐาน = ${st.median.toLocaleString()} | IQR = ${st.iqr.toLocaleString()}</p>
         </div>
         <div id="dsHist_${idx}" class="chart-box"></div>
         <div class="narrative-box">
-          <div><strong>What:</strong> จาก ${fmtNum(st.count)} แถว ค่าเฉลี่ย ${st.mean.toLocaleString()} ± ${st.std.toLocaleString()} (P95 = ${st.p95.toLocaleString()})</div>
-          <div><strong>So What:</strong> ตรวจพบ Outliers ตามเกณฑ์ IQR จำนวน ${fmtNum(st.iqr_outliers)} แถว (${st.iqr_outlier_pct}%)</div>
-          <div><strong>Now What:</strong> ใช้ค่ามัธยฐาน (${st.median.toLocaleString()}) เป็นตัวแทนเมื่อการกระจายเบ้ และติดธงค่าเกิน ${st.iqr_upper.toLocaleString()}</div>
+          <div class="nar-row"><span class="nar-tag">สิ่งที่พบ</span><span>จาก ${fmtNum(st.count)} แถว ค่าเฉลี่ย ${st.mean.toLocaleString()} ± ${st.std.toLocaleString()} (P95 = ${st.p95.toLocaleString()})</span></div>
+          <div class="nar-row"><span class="nar-tag">ความหมาย</span><span>พบค่าผิดปกติตามเกณฑ์ IQR จำนวน ${fmtNum(st.iqr_outliers)} แถว (${st.iqr_outlier_pct}%)</span></div>
+          <div class="nar-row"><span class="nar-tag">แนวทางต่อ</span><span>ใช้มัธยฐาน (${st.median.toLocaleString()}) เป็นตัวแทนเมื่อข้อมูลเบ้ และตรวจสอบค่าเกิน ${st.iqr_upper.toLocaleString()}</span></div>
         </div>
       </article>
     `).join("");
@@ -540,100 +540,97 @@ async function renderExplorer(code) {
         <div class="explorer-header">
           <div>
             <span class="pill pill-neutral">${escapeHtml(ds.code)} · ${escapeHtml(ds.domain)}</span>
-            <span class="pill pill-success">PASS · ${fmtNum(ds.rows)} แถว (ครบ 100%)</span>
-            <span class="pill pill-neutral">Completeness ${ds.completeness_pct}%</span>
+            <span class="pill pill-success">ครบถ้วน ${fmtNum(ds.rows)} แถว (100%)</span>
+            <span class="pill pill-neutral">ความสมบูรณ์ ${ds.completeness_pct}%</span>
             <span class="pill pill-neutral">ตัวแปร: ${vt.numeric} ตัวเลข · ${vt.categorical} หมวดหมู่ · ${vt.datetime} วันเวลา</span>
             <h2>${escapeHtml(ds.name)}</h2>
             <p class="muted">
-              ขอบเขต: ${escapeHtml(ds.scope)} | Primary Key: <code>${escapeHtml(ds.primary_key)}</code> | Integrity: <strong>${ds.fk_pass_rate}%</strong>
+              ขอบเขต: ${escapeHtml(ds.scope)} | คีย์หลัก: <code>${escapeHtml(ds.primary_key)}</code> | ความถูกต้องของคีย์: <strong>${ds.fk_pass_rate}%</strong>
             </p>
           </div>
           <div class="explorer-actions no-print">
-            <a class="btn-chip" href="${escapeHtml(ds.sample_csv)}" download>⬇ ตัวอย่าง CSV (50 แถว)</a>
-            <button id="exportDictBtn" class="btn-chip" type="button">⬇ Data Dictionary (CSV)</button>
-            <button id="printDsBtn" class="btn-chip" type="button">🖨 พิมพ์รายงาน PDF</button>
-            <a class="btn-primary" href="${escapeHtml(ds.source_url)}" target="_blank" rel="noopener noreferrer">แหล่งต้นทาง ↗</a>
+            <a class="btn-chip" href="${escapeHtml(ds.sample_csv)}" download>ดาวน์โหลดตัวอย่าง CSV (50 แถว)</a>
+            <button id="exportDictBtn" class="btn-chip" type="button">ส่งออกพจนานุกรมข้อมูล (CSV)</button>
+            <button id="printDsBtn" class="btn-chip" type="button">พิมพ์รายงาน PDF</button>
+            <a class="btn-primary" href="${escapeHtml(ds.source_url)}" target="_blank" rel="noopener noreferrer">แหล่งข้อมูลต้นทาง</a>
           </div>
         </div>
         <div class="highlight-grid">${highlightsHtml}</div>
       </article>
 
-      <!-- Domain Charts -->
+      <div class="section-heading"><span class="section-num">ส่วนที่ 1</span> สรุปข้อค้นพบเชิงบริหารและข้อเสนอแนะ (Insights &amp; Decisions)</div>
+      <div class="chart-grid-2">
+        <article class="card">
+          <div class="card-head">
+            <h3>ข้อค้นพบสำคัญที่นำไปตัดสินใจได้ทันที</h3>
+            <p class="muted">สรุปประเด็นหลักพร้อมตัวเลขอ้างอิงที่ตรวจสอบย้อนกลับได้</p>
+          </div>
+          <ul class="caution-list">
+            ${ds.insights.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+          </ul>
+          <p class="muted" style="margin:0.85rem 0 0;font-size:0.84rem;"><strong>ข้อจำกัดของข้อมูล:</strong> ${escapeHtml(ds.limitation)}</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h3>ข้อเสนอแนะเชิงปฏิบัติการ (Actionable Recommendations)</h3>
+            <p class="muted">แนวทางต่อยอดที่เชื่อมโยงกับข้อค้นพบและบริบทของชุดข้อมูล</p>
+          </div>
+          <ul class="caution-list">
+            ${ds.recommendations.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+          </ul>
+          <h4 style="margin:0.85rem 0 0.25rem;font-size:0.88rem;color:var(--accent);">ข้อควรระวังในการอ่านข้อมูล:</h4>
+          <ul class="caution-list">
+            ${ds.cautions.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+          </ul>
+        </article>
+      </div>
+
+      <div class="section-heading"><span class="section-num">ส่วนที่ 2</span> กราฟวิเคราะห์แนวโน้มและการแบ่งชั้นข้อมูล (Trend &amp; Stratified Analysis)</div>
       <div class="chart-grid-2">${domainChartsHtml}</div>
 
-      <!-- 2 Histograms (Criterion 3.5.2.1.3 & 3.5.3.1.3) -->
+      <div class="section-heading"><span class="section-num">ส่วนที่ 3</span> การกระจายตัว ความสัมพันธ์ และค่าผิดปกติ (Distribution &amp; Correlation)</div>
       <div class="chart-grid-2">${histHtml}</div>
 
-      <!-- Boxplot + Correlation Heatmap (Criterion 3.5.2.1.3 & 3.5.2.2.2) -->
       <div class="chart-grid-2">
         <article class="card chart-card">
           <div class="card-head">
-            <h3>Boxplot สรุป 5 ค่าหลัก &amp; ช่วง IQR: <code>${escapeHtml(primaryStat.name)}</code></h3>
-            <p class="muted">ช่วงปกติ [Q1−1.5·IQR, Q3+1.5·IQR] = [${primaryStat.iqr_lower.toLocaleString()}, ${primaryStat.iqr_upper.toLocaleString()}]</p>
+            <h3>แผนภาพกล่อง (Boxplot) แสดง 5 ค่าหลัก: <code>${escapeHtml(primaryStat.name)}</code></h3>
+            <p class="muted">ช่วงปกติตามเกณฑ์ IQR = [${primaryStat.iqr_lower.toLocaleString()}, ${primaryStat.iqr_upper.toLocaleString()}]</p>
           </div>
           <div id="dsBoxplot" class="chart-box"></div>
           <div class="narrative-box">
-            <div><strong>What:</strong> Q1=${primaryStat.q1.toLocaleString()}, Median=${primaryStat.median.toLocaleString()}, Q3=${primaryStat.q3.toLocaleString()} (IQR=${primaryStat.iqr.toLocaleString()})</div>
-            <div><strong>So What:</strong> มีค่าเกินขอบเขตหนวด (Whiskers) จำนวน ${fmtNum(primaryStat.iqr_outliers)} รายการ</div>
-            <div><strong>Now What:</strong> คง Outliers ไว้ในชุดหลักและแยกวิเคราะห์กรณีสุดขั้วเพื่อไม่ให้สูญเสียสัญญาณจริง</div>
+            <div class="nar-row"><span class="nar-tag">สิ่งที่พบ</span><span>Q1=${primaryStat.q1.toLocaleString()}, มัธยฐาน=${primaryStat.median.toLocaleString()}, Q3=${primaryStat.q3.toLocaleString()} (IQR=${primaryStat.iqr.toLocaleString()})</span></div>
+            <div class="nar-row"><span class="nar-tag">ความหมาย</span><span>มีค่าสูงหรือต่ำเกินขอบเขตหนวด (Whiskers) จำนวน ${fmtNum(primaryStat.iqr_outliers)} รายการ</span></div>
+            <div class="nar-row"><span class="nar-tag">แนวทางต่อ</span><span>คงค่าผิดปกติไว้ในชุดหลักเพื่อไม่ให้สูญเสียข้อมูลจริง และแยกวิเคราะห์กรณีสุดขั้ว</span></div>
           </div>
         </article>
         <article class="card chart-card">
           <div class="card-head">
-            <h3>Pearson Correlation Heatmap (${corrVars.length} ตัวแปรตัวเลข)</h3>
+            <h3>ตารางความร้อนสหสัมพันธ์ (Pearson Correlation: ${corrVars.length} ตัวแปร)</h3>
             <p class="muted">${strongest ? `คู่สัมพันธ์เด่นที่สุด: ${strongest[0]} ↔ ${strongest[1]} (r = ${strongest[2]})` : "แสดงค่าสหสัมพันธ์เชิงเส้น r ∈ [-1, +1]"}</p>
           </div>
           <div id="dsCorr" class="chart-box"></div>
           <div class="narrative-box">
-            <div><strong>What:</strong> ${strongest ? `คู่ ${strongest[0]} กับ ${strongest[1]} มีค่า r = ${strongest[2]}` : "คำนวณครบทุกคู่ตัวแปรตัวเลข"}</div>
-            <div><strong>So What:</strong> ${strongest && Math.abs(strongest[2]) >= 0.5 ? "ตัวแปรหลักมีทิศทางสอดคล้องกันสูง สามารถใช้ร่วมกันในการพยากรณ์หรือแจ้งเตือนได้" : "ตัวแปรส่วนใหญ่เคลื่อนไหวอิสระต่อกัน ช่วยลดปัญหา Multicollinearity"}</div>
-            <div><strong>Now What:</strong> ใช้ความสัมพันธ์นี้คัดเลือกฟีเจอร์และตรวจสอบความสมเหตุสมผลของโมเดล</div>
+            <div class="nar-row"><span class="nar-tag">สิ่งที่พบ</span><span>${strongest ? `คู่ ${strongest[0]} กับ ${strongest[1]} มีค่า r = ${strongest[2]}` : "คำนวณครบทุกคู่ตัวแปรตัวเลข"}</span></div>
+            <div class="nar-row"><span class="nar-tag">ความหมาย</span><span>${strongest && Math.abs(strongest[2]) >= 0.5 ? "ตัวแปรหลักมีทิศทางสอดคล้องกันสูง (ไม่ใช่สรุปเหตุ–ผล)" : "ตัวแปรส่วนใหญ่เคลื่อนไหวอิสระต่อกัน"}</span></div>
+            <div class="nar-row"><span class="nar-tag">แนวทางต่อ</span><span>ใช้ค่าสหสัมพันธ์ช่วยคัดเลือกตัวแปรสำคัญและตรวจสอบความสมเหตุสมผลของแบบจำลอง</span></div>
           </div>
         </article>
       </div>
 
-      <!-- Class Balance (3.5.2.1.4) + Co-Missingness Pattern Visual (3.5.2.3.2) -->
-      <div class="chart-grid-2">
-        <article class="card chart-card">
-          <div class="card-head">
-            <h3>สมดุลคลาส/สัดส่วนหมวดหมู่ (Class Balance): <code>${escapeHtml(cb?.column || "")}</code></h3>
-            <p class="muted">จำนวนหมวดทั้งหมด ${fmtNum(cb?.unique_count || 0)} กลุ่ม (ฐานนับ ${fmtNum(cb?.denominator || ds.rows)})</p>
-          </div>
-          <div id="dsClassBalance" class="chart-box"></div>
-          <div class="narrative-box">
-            <div><strong>What:</strong> ${escapeHtml(cb?.summary_note || "")}</div>
-            <div><strong>So What:</strong> ${cb?.is_imbalanced ? "การมีคลาสหลักใหญ่กว่าคลาสรองมากทำให้ค่าเฉลี่ยรวมหรือโมเดลเอนเอียงตามกลุ่มใหญ่" : "สัดส่วนหมวดหมู่กระจายตัวเหมาะสมสำหรับเปรียบเทียบข้ามกลุ่ม"}</div>
-            <div><strong>Now What:</strong> ${cb?.is_imbalanced ? "ใช้การเทียบอัตราส่วน (%) ต่อกลุ่มและ Stratified Sampling เมื่อวิเคราะห์ต่อ" : "วิเคราะห์ความแตกต่างรายกลุ่มได้โดยตรง"}</div>
-          </div>
-        </article>
-        <article class="card chart-card">
-          <div class="card-head">
-            <h3>รูปแบบการขาดหายร่วมกัน (Co-Missingness Patterns — 3.5.2.3.2)</h3>
-            <p class="muted">แถวที่ข้อมูลครบทุกคอลัมน์: ${fmtNum(mp?.complete_rows || ds.rows)} แถว (${mp?.complete_pct ?? 100}%) · รูปแบบขาดหาย ${mp?.unique_patterns || 0} แบบ</p>
-          </div>
-          <div id="dsMissingPattern" class="chart-box"></div>
-          <div class="narrative-box">
-            <div><strong>What:</strong> ${(mp?.any_missing_rows || 0) === 0 ? "ไม่พบค่าขาดหายในทุกคอลัมน์ (0% missing ครบทุกแถว)" : `พบแถวที่มีค่าว่าง ${fmtNum(mp.any_missing_rows)} แถว (${mp.any_missing_pct}%) กระจายใน ${mp.unique_patterns} รูปแบบ`}</div>
-            <div><strong>So What:</strong> ${(mp?.any_missing_rows || 0) === 0 ? "ข้อมูลครบสมบูรณ์ 100% พร้อมวิเคราะห์ทุกตัวแปรได้ทันที" : "ค่าว่างมักเกิดเป็นชุดพร้อมกันตามเหตุการณ์ทางธุรกิจ (เช่น เที่ยวบินยกเลิก, ต้นไม้ตาย, หรือห้องชุดไม่มีข้อมูล)"}</div>
-            <div><strong>Now What:</strong> ไม่เติมค่าหายเป็น 0 และแยกกลุ่มที่มีรูปแบบการขาดหายเฉพาะออกจากค่าที่ตรวจวัดจริง</div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Descriptive Statistics & Outliers Table -->
       <article class="card">
         <div class="card-head">
-          <h3>สถิติเชิงพรรณนาและผลตรวจ Outliers (Mean / Median / Std / IQR / P95 / Z-Score)</h3>
-          <p class="muted">คำนวณตรงจากทุกเรคอร์ดใน <code>data_cleaned/${escapeHtml(ds.output_file)}</code> (เกณฑ์ 3.5.2.1.2 &amp; 3.5.2.3)</p>
+          <h3>ตารางสถิติเชิงพรรณนาและผลตรวจค่าผิดปกติ (Mean / Median / Std / IQR / P95 / Z-Score)</h3>
+          <p class="muted">คำนวณตรงจากทุกแถวใน <code>data_cleaned/${escapeHtml(ds.output_file)}</code> (เกณฑ์ข้อ 3.5.2.1.2 &amp; 3.5.2.3)</p>
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>ตัวแปร</th><th>หน่วย</th><th class="num">Count</th><th class="num">Mean</th><th class="num">Std</th>
+                <th>ตัวแปร</th><th>หน่วย</th><th class="num">จำนวนนับ</th><th class="num">Mean</th><th class="num">Std</th>
                 <th class="num">Min</th><th class="num">Q1</th><th class="num">Median</th><th class="num">Q3</th>
                 <th class="num">IQR</th><th class="num">P95</th><th class="num">Max</th>
-                <th class="num">IQR Outliers</th><th class="num">Z-Score (|z|&gt;3)</th>
+                <th class="num">ผิดปกติ (IQR)</th><th class="num">ผิดปกติ (|z|&gt;3)</th>
               </tr>
             </thead>
             <tbody>${statsRowsHtml}</tbody>
@@ -641,59 +638,68 @@ async function renderExplorer(code) {
         </div>
       </article>
 
-      <!-- Before -> After Cleaning + Decision Insights -->
+      <div class="section-heading"><span class="section-num">ส่วนที่ 4</span> คุณภาพข้อมูลก่อน–หลัง การขาดหายร่วมกัน และพจนานุกรมข้อมูล</div>
       <div class="chart-grid-2">
-        <article class="card">
+        <article class="card chart-card">
           <div class="card-head">
-            <h3>เปรียบเทียบ Before → After Cleaning &amp; Integrity (3.5.1)</h3>
-            <p class="muted">Reconciliation Note ยืนยันความถูกต้องเชิงตัวเลขหลังคลีน</p>
+            <h3>สัดส่วนและความสมดุลของหมวดหมู่: <code>${escapeHtml(cb?.column || "")}</code></h3>
+            <p class="muted">จำนวนหมวดทั้งหมด ${fmtNum(cb?.unique_count || 0)} กลุ่ม (ฐานนับ ${fmtNum(cb?.denominator || ds.rows)})</p>
           </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <tbody>
-                <tr><td>จำนวนแถวก่อน → หลังคลีน</td><td class="num bold">${fmtNum(ba.rows_before)} → ${fmtNum(ba.rows_after)} (ส่วนต่าง 0)</td></tr>
-                <tr><td>โครงสร้างหัวตาราง &amp; Encoding</td><td class="num">${escapeHtml(ba.header_status)} · ${escapeHtml(ba.encoding_before)} → UTF-8</td></tr>
-                <tr><td>ตัดช่องว่าง / ปรับ NA·? เป็น ""</td><td class="num">${fmtNum(ba.cells_trimmed)} / ${fmtNum(ba.na_sentinels_standardized)} เซลล์</td></tr>
-                <tr><td>แก้ไขรูปแบบ (วันที่ / Float / ')</td><td class="num">${fmtNum(ba.format_fixes)} เซลล์</td></tr>
-                <tr><td>อัตราแถวซ้ำทั้งตาราง (Row Duplicates)</td><td class="num">${fmtNum(ds.exact_row_duplicates)} แถว (${ds.exact_row_dup_pct}%)</td></tr>
-                <tr><td>การตรวจ Integrity: ${escapeHtml(ds.fk_check_label)}</td><td class="num bold">${ds.fk_pass_rate}%</td></tr>
-                <tr><td>Reconciliation Note (3.5.1.2.4)</td><td class="muted">${escapeHtml(ba.reconciliation_note || "กระทบยอดครบถ้วน 100%")}</td></tr>
-              </tbody>
-            </table>
+          <div id="dsClassBalance" class="chart-box"></div>
+          <div class="narrative-box">
+            <div class="nar-row"><span class="nar-tag">สิ่งที่พบ</span><span>${escapeHtml(cb?.summary_note || "")}</span></div>
+            <div class="nar-row"><span class="nar-tag">ความหมาย</span><span>${cb?.is_imbalanced ? "คลาสหลักมีสัดส่วนสูงกว่าคลาสรองมาก จึงต้องระวังอคติจากการเปรียบเทียบค่าดิบ" : "สัดส่วนหมวดหมู่กระจายตัวเหมาะสมสำหรับเปรียบเทียบข้ามกลุ่ม"}</span></div>
+            <div class="nar-row"><span class="nar-tag">แนวทางต่อ</span><span>${cb?.is_imbalanced ? "ใช้อัตราส่วนร้อยละเทียบฐานและ Stratified Sampling เมื่อสร้างแบบจำลอง" : "เปรียบเทียบความแตกต่างรายกลุ่มได้โดยตรง"}</span></div>
           </div>
         </article>
-
-        <article class="card">
+        <article class="card chart-card">
           <div class="card-head">
-            <h3>ข้อค้นพบเชิงธุรกิจและข้อเสนอแนะ (Decision Insights — 3.5.2.4)</h3>
-            <p class="muted">สรุปประเด็นสำคัญที่นำไปตัดสินใจได้ทันทีพร้อมข้อจำกัดข้อมูล</p>
+            <h3>รูปแบบการขาดหายร่วมกันของข้อมูล (Co-Missingness Patterns)</h3>
+            <p class="muted">แถวที่ข้อมูลครบทุกคอลัมน์: ${fmtNum(mp?.complete_rows || ds.rows)} แถว (${mp?.complete_pct ?? 100}%) · รูปแบบขาดหาย ${mp?.unique_patterns || 0} แบบ</p>
           </div>
-          <ul class="caution-list">
-            ${ds.insights.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
-          </ul>
-          <h4 style="margin:0.85rem 0 0.25rem;font-size:0.9rem;color:var(--accent);">ข้อเสนอแนะเชิงปฏิบัติการ (Now What):</h4>
-          <ul class="caution-list">
-            ${ds.recommendations.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
-          </ul>
-          <p class="muted" style="margin:0.75rem 0 0;font-size:0.82rem;"><strong>ข้อจำกัดข้อมูล:</strong> ${escapeHtml(ds.limitation)}</p>
+          <div id="dsMissingPattern" class="chart-box"></div>
+          <div class="narrative-box">
+            <div class="nar-row"><span class="nar-tag">สิ่งที่พบ</span><span>${(mp?.any_missing_rows || 0) === 0 ? "ไม่พบค่าขาดหายในทุกคอลัมน์ (0% missing ครบทุกแถว)" : `พบแถวที่มีค่าว่าง ${fmtNum(mp.any_missing_rows)} แถว (${mp.any_missing_pct}%) กระจายใน ${mp.unique_patterns} รูปแบบ`}</span></div>
+            <div class="nar-row"><span class="nar-tag">ความหมาย</span><span>${(mp?.any_missing_rows || 0) === 0 ? "ข้อมูลครบสมบูรณ์ 100% พร้อมวิเคราะห์ทุกตัวแปรได้ทันที" : "ค่าว่างมักเกิดเป็นชุดพร้อมกันตามเหตุการณ์จริงในโดเมน ไม่ใช่การสูญหายแบบสุ่ม"}</span></div>
+            <div class="nar-row"><span class="nar-tag">แนวทางต่อ</span><span>ไม่เติมค่าหายเป็นศูนย์ และแยกกลุ่มที่มีค่าว่างตามเงื่อนไขเฉพาะออกวิเคราะห์ต่างหาก</span></div>
+          </div>
         </article>
       </div>
 
-      <!-- Data Dictionary -->
+      <article class="card">
+        <div class="card-head">
+          <h3>สรุปการตรวจสอบและกระทบยอดหลังทำความสะอาดข้อมูล (Before → After)</h3>
+          <p class="muted">ยืนยันความสอดคล้องเชิงจำนวนแถว ค่ากลาง และมาตรฐานข้อมูล (เกณฑ์ข้อ 3.5.1)</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tbody>
+              <tr><td>จำนวนแถวก่อน → หลังทำความสะอาด</td><td class="num bold">${fmtNum(ba.rows_before)} → ${fmtNum(ba.rows_after)} (ส่วนต่าง 0 แถว)</td></tr>
+              <tr><td>โครงสร้างหัวตาราง และรหัสอักขระ</td><td class="num">${escapeHtml(ba.header_status)} · ${escapeHtml(ba.encoding_before)} → UTF-8</td></tr>
+              <tr><td>ตัดช่องว่างเกิน / ปรับโทเคน NA·? เป็นค่าว่างมาตรฐาน</td><td class="num">${fmtNum(ba.cells_trimmed)} / ${fmtNum(ba.na_sentinels_standardized)} เซลล์</td></tr>
+              <tr><td>แก้ไขรูปแบบข้อมูล (วันที่ / ทศนิยม / เครื่องหมาย ')</td><td class="num">${fmtNum(ba.format_fixes)} เซลล์</td></tr>
+              <tr><td>อัตราข้อมูลซ้ำทั้งแถว (Exact Row Duplicates)</td><td class="num">${fmtNum(ds.exact_row_duplicates)} แถว (${ds.exact_row_dup_pct}%)</td></tr>
+              <tr><td>การตรวจความสอดคล้อง: ${escapeHtml(ds.fk_check_label)}</td><td class="num bold">${ds.fk_pass_rate}%</td></tr>
+              <tr><td>สรุปการกระทบยอด (Reconciliation Note)</td><td class="muted">${escapeHtml(ba.reconciliation_note || "กระทบยอดครบถ้วน 100%")}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
       <article class="card">
         <div class="toolbar">
           <div>
             <h3>พจนานุกรมข้อมูล (Data Dictionary — ${ds.cols} คอลัมน์)</h3>
-            <p class="muted">ระบุชื่อฟิลด์ คำอธิบาย ชนิดข้อมูล หน่วย/โดเมน %Missing และตัวอย่างค่าจริง (เกณฑ์ 3.5.1.3.1)</p>
+            <p class="muted">ระบุชื่อฟิลด์ ความหมาย ชนิดข้อมูล หน่วย/โดเมน อัตราค่าว่าง และตัวอย่างค่าจริง</p>
           </div>
-          <input id="colSearchInput" class="input" type="search" placeholder="กรองชื่อหรือคำอธิบายคอลัมน์..." />
+          <input id="colSearchInput" class="input" type="search" placeholder="ค้นหาชื่อหรือคำอธิบายคอลัมน์..." />
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
                 <th class="num">#</th><th>ชื่อคอลัมน์</th><th>คำอธิบายความหมาย</th><th>ชนิดข้อมูล</th><th>หน่วย / โดเมน</th>
-                <th class="num">Non-Null</th><th class="num">Missing (%)</th><th>ตัวอย่างค่า</th>
+                <th class="num">มีข้อมูล</th><th class="num">ค่าว่าง (%)</th><th>ตัวอย่างค่า</th>
               </tr>
             </thead>
             <tbody id="schemaTableBody"></tbody>
@@ -1212,7 +1218,6 @@ function openDatasetExplorer(code) {
 
 function syncThemeUi() {
   const dark = isDark();
-  document.getElementById("themeIcon").textContent = dark ? "☀️" : "🌙";
   document.getElementById("themeLabel").textContent = dark ? "โหมดสว่าง" : "โหมดมืด";
 }
 

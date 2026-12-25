@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>รายการ 59 | แดชบอร์ดวิเคราะห์ข้อมูลระดับ ปวช. (P01–P20)</title>
-  <meta name="description" content="ระบบวิเคราะห์ข้อมูล สำรวจคุณภาพระดับชาติ และแดชบอร์ดนำเสนอผลงาน รายการ 59 ทักษะการวิเคราะห์ข้อมูล ระดับ ปวช." />
+  <title>รายการที่ 59 | ระบบวิเคราะห์และนำเสนอข้อมูล ระดับ ปวช.</title>
+  <meta name="description" content="ระบบวิเคราะห์ข้อมูล สำรวจคุณภาพระดับชาติ และแดชบอร์ดนำเสนอผลงาน รายการที่ 59 ทักษะการวิเคราะห์ข้อมูล ระดับ ปวช." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js" defer></script>
   <script src="/js/app.js" type="module" defer></script>
@@ -16,36 +16,52 @@
   <!-- Mandatory Judge Authentication Gate (Criterion 3.5.5) -->
   <div id="loginGate" class="login-gate" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <div class="login-card">
-      <div class="login-badge">รายการ 59 · ทักษะการวิเคราะห์ข้อมูล ระดับ ปวช.</div>
-      <h1 id="loginTitle">เข้าสู่ระบบแดชบอร์ดวิเคราะห์ข้อมูล</h1>
-      <p class="muted">กรุณาลงชื่อเข้าใช้ด้วยบัญชีทดสอบสำหรับคณะกรรมการ หรือบัญชีนักวิเคราะห์ข้อมูล (เกณฑ์ข้อ 3.5.5)</p>
+      <div class="login-header-seal">
+        <div class="seal-mark" aria-hidden="true">59</div>
+        <div>
+          <div class="login-org">การแข่งขันทักษะวิชาชีพ ระดับ ปวช. · ปีการศึกษา 2568–2572</div>
+          <div class="login-sub-org">สาขาเทคโนโลยีปัญญาประดิษฐ์ และเทคโนโลยีโลกเสมือนจริง</div>
+        </div>
+      </div>
+
+      <h1 id="loginTitle">ลงชื่อเข้าใช้ระบบวิเคราะห์ข้อมูล</h1>
+      <p class="muted">กรุณาเข้าสู่ระบบด้วยบัญชีทดสอบสำหรับคณะกรรมการตัดสิน หรือนักวิเคราะห์ข้อมูล เพื่อเข้าถึงแดชบอร์ดและรายงานฉบับสมบูรณ์</p>
 
       <div class="cred-box">
-        <div class="cred-title">บัญชีทดสอบสำหรับกรรมการ (Test Accounts)</div>
+        <div class="cred-title">บัญชีทดสอบสำหรับคณะกรรมการ (Test Accounts)</div>
         <div class="cred-row">
-          <span><strong>กรรมการตัดสิน:</strong> <code>judge</code> / <code>skill59</code></span>
-          <button type="button" class="btn-chip" data-fill-user="judge" data-fill-pass="skill59">กรอกอัตโนมัติ</button>
+          <div>
+            <strong>คณะกรรมการตัดสิน:</strong>
+            <code>judge</code> / <code>skill59</code>
+          </div>
+          <button type="button" class="btn-chip" data-fill-user="judge" data-fill-pass="skill59">กรอกข้อมูล</button>
         </div>
         <div class="cred-row">
-          <span><strong>นักวิเคราะห์ข้อมูล:</strong> <code>analyst</code> / <code>skill59</code></span>
-          <button type="button" class="btn-chip" data-fill-user="analyst" data-fill-pass="skill59">กรอกอัตโนมัติ</button>
+          <div>
+            <strong>นักวิเคราะห์ข้อมูล:</strong>
+            <code>analyst</code> / <code>skill59</code>
+          </div>
+          <button type="button" class="btn-chip" data-fill-user="analyst" data-fill-pass="skill59">กรอกข้อมูล</button>
         </div>
       </div>
 
       <form id="loginForm" class="login-form">
-        <label class="field-label" for="loginUsername">ชื่อผู้ใช้ (Username)</label>
-        <input id="loginUsername" class="input full-w" type="text" autocomplete="username" placeholder="judge" required />
-
-        <label class="field-label" for="loginPassword">รหัสผ่าน (Password)</label>
-        <input id="loginPassword" class="input full-w" type="password" autocomplete="current-password" placeholder="skill59" required />
+        <div class="form-group">
+          <label class="field-label" for="loginUsername">ชื่อผู้ใช้งาน (Username)</label>
+          <input id="loginUsername" class="input full-w" type="text" autocomplete="username" placeholder="ระบุชื่อผู้ใช้งาน เช่น judge" required />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="loginPassword">รหัสผ่าน (Password)</label>
+          <input id="loginPassword" class="input full-w" type="password" autocomplete="current-password" placeholder="ระบุรหัสผ่าน" required />
+        </div>
 
         <div id="loginError" class="login-error" hidden></div>
 
-        <button type="submit" class="btn-primary full-w justify-center">เข้าสู่ระบบแดชบอร์ด</button>
+        <button type="submit" class="btn-primary full-w justify-center">เข้าสู่ระบบ</button>
       </form>
 
       <p class="login-foot muted">
-        แผนสำรองบนเครื่อง (Offline Fallback): รัน <code>run_local.bat</code> หรือ <code>run_local.ps1</code> เพื่อเปิดระบบที่ <code>localhost:8080</code>
+        กรณีใช้งานแบบออฟไลน์ (Local Fallback): เปิดไฟล์ <code>run_local.bat</code> หรือ <code>run_local.ps1</code>
       </p>
     </div>
   </div>
@@ -55,42 +71,44 @@
     <header class="topbar no-print">
       <div class="container topbar-inner">
         <div class="brand">
-          <div class="brand-badge">รายการ 59 · ระดับ ปวช. · เกณฑ์ 2568–2572</div>
-          <h1>ระบบวิเคราะห์และนำเสนอข้อมูล (P01–P20)</h1>
-          <p class="brand-sub" id="dataCutoffInfo">วิเคราะห์ครบ 38,771,228 แถว · คลีนแบบไม่ตกหล่น 100%</p>
+          <div class="brand-eyebrow">รายการที่ 59 · ทักษะการวิเคราะห์ข้อมูล ระดับประกาศนียบัตรวิชาชีพ (ปวช.)</div>
+          <h1>ระบบวิเคราะห์และรายงานผลชุดข้อมูล (P01–P20)</h1>
+          <p class="brand-sub" id="dataCutoffInfo">วิเคราะห์ครบถ้วน 38,771,228 รายการ · ไม่ตกหล่น 100%</p>
         </div>
         <div class="topbar-actions">
-          <span id="userRoleBadge" class="user-badge">👤 กรรมการตัดสิน</span>
-          <button id="printCurrentBtn" class="btn-outline" type="button" title="พิมพ์หรือบันทึกเป็น PDF">พิมพ์ / PDF</button>
-          <button id="themeToggle" class="btn-theme" type="button" aria-label="สลับโหมดสี">
-            <span id="themeIcon">🌙</span>
+          <span id="userRoleBadge" class="user-badge">คณะกรรมการตัดสิน</span>
+          <button id="printCurrentBtn" class="btn-outline" type="button">พิมพ์ / บันทึก PDF</button>
+          <button id="themeToggle" class="btn-theme" type="button" aria-label="สลับโหมดแสดงผล">
             <span id="themeLabel">โหมดมืด</span>
           </button>
           <button id="logoutBtn" class="btn-outline" type="button">ออกจากระบบ</button>
         </div>
       </div>
 
-      <nav class="nav-wrap" aria-label="มุมมองหลัก">
+      <nav class="nav-wrap" aria-label="เมนูหลัก">
         <div class="container nav-tabs">
-          <button class="nav-tab active" data-tab="overview" type="button">1. ภาพรวม &amp; คุณภาพข้อมูล</button>
-          <button class="nav-tab" data-tab="explorer" type="button">2. เจาะลึกสถิติ &amp; กราฟ (P01–P20)</button>
-          <button class="nav-tab" data-tab="rules" type="button">3. ตรวจคุณภาพระดับชาติ &amp; Pipeline</button>
-          <button class="nav-tab" data-tab="manual" type="button">4. อินโฟกราฟิกคู่มือใช้งาน</button>
-          <button class="nav-tab" data-tab="slides" type="button">5. สไลด์นำเสนอ (10 สไลด์)</button>
+          <button class="nav-tab active" data-tab="overview" type="button">ภาพรวมและคุณภาพข้อมูล</button>
+          <button class="nav-tab" data-tab="explorer" type="button">วิเคราะห์รายชุดข้อมูล (P01–P20)</button>
+          <button class="nav-tab" data-tab="rules" type="button">มาตรฐานคุณภาพ &amp; ขั้นตอน</button>
+          <button class="nav-tab" data-tab="manual" type="button">คู่มือการใช้งาน</button>
+          <button class="nav-tab" data-tab="slides" type="button">สไลด์นำเสนอ (10 หน้า)</button>
         </div>
       </nav>
     </header>
 
-    <!-- Live Performance Telemetry Bar (Criterion 3.5.6) -->
-    <div class="telemetry-bar no-print">
-      <div class="container telemetry-inner">
-        <div class="telemetry-left">
-          <span class="pill pill-success">⚡ Performance (3.5.6)</span>
-          <span class="mono" id="perfMetricsText">Initial Load: — ms | Fetch: — ms | Render: — ms | Filter: — ms</span>
+    <!-- Formal Status & Performance Strip (Criterion 3.5.6) -->
+    <div class="status-strip no-print">
+      <div class="container status-strip-inner">
+        <div class="status-strip-left">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>สถานะระบบ: พร้อมใช้งาน</span>
+          <span class="sep">|</span>
+          <span class="mono muted" id="perfMetricsText">เวลาโหลดหน้าแรก: — ms | ตอบสนอง: — ms</span>
         </div>
-        <div class="telemetry-right">
-          <button id="openBenchmarkBtn" class="btn-chip" type="button">ทดสอบความเร็ว 3 รอบ (A/B)</button>
-          <button id="testStateBannerBtn" class="btn-chip" type="button">ทดสอบสถานะ Loading/Error</button>
+        <div class="status-strip-right">
+          <button id="openBenchmarkBtn" class="btn-link" type="button">ทดสอบประสิทธิภาพ 3 รอบ</button>
+          <span class="sep">·</span>
+          <button id="testStateBannerBtn" class="btn-link" type="button">ทดสอบสถานะระบบ (Loading/Error)</button>
         </div>
       </div>
     </div>
@@ -100,10 +118,10 @@
       <article class="card">
         <div class="toolbar">
           <div>
-            <h3 id="qaDrawerTitle">ผลการทดสอบมาตรฐาน</h3>
+            <h3 id="qaDrawerTitle">ผลการทดสอบมาตรฐานระบบ</h3>
             <p class="muted" id="qaDrawerSubtitle"></p>
           </div>
-          <button id="closeQaDrawerBtn" class="btn-chip" type="button">ปิดหน้าต่าง ✕</button>
+          <button id="closeQaDrawerBtn" class="btn-chip" type="button">ปิดหน้าต่าง</button>
         </div>
         <div id="qaDrawerBody"></div>
       </article>
@@ -114,40 +132,40 @@
       <section id="tab-overview" class="tab-panel active">
         <div id="overviewKpis" class="kpi-grid"></div>
 
-        <div class="cleaning-banner card">
+        <article class="card">
           <div class="cleaning-banner-head">
             <div>
-              <span class="pill pill-success">PASS · 20/20 ไฟล์ (0 แถวตกหล่น)</span>
-              <h2>สรุปผลการเตรียมและตรวจสอบคุณภาพข้อมูล (Before → After Cleaning)</h2>
+              <span class="pill pill-success">ผ่านการตรวจสอบ 20 / 20 ชุด (ไม่ตกหล่น)</span>
+              <h2>สรุปผลการเตรียมและปรับปรุงคุณภาพข้อมูล (ก่อนและหลังทำความสะอาด)</h2>
             </div>
             <div class="mono muted" id="cleaningSizeCompare">—</div>
           </div>
           <div id="cleaningMetrics" class="mini-stat-grid"></div>
-        </div>
+        </article>
 
         <div class="chart-grid-2">
           <article class="card chart-card">
             <div class="card-head">
-              <h3>เปรียบเทียบจำนวนเรคอร์ดรายชุดข้อมูล (P01–P20)</h3>
-              <p class="muted">สเกลลอการิทึม (แกน X) เพื่อแสดงความต่างจาก P05 (112 แถว) ถึง P04 (19.99 ล้านแถว) อย่างเป็นธรรม</p>
+              <h3>เปรียบเทียบจำนวนรายการทั้ง 20 ชุดข้อมูล (P01–P20)</h3>
+              <p class="muted">แสดงแกนแนวนอนแบบสเกลลอการิทึม เพื่อให้เห็นความต่างตั้งแต่ 112 ถึง 19.99 ล้านรายการได้ชัดเจน</p>
             </div>
             <div id="chartOverviewRows" class="chart-box"></div>
             <div class="narrative-box">
-              <div><strong>What:</strong> จำนวนแถวทั้ง 20 ชุดรวม 38,771,228 แถว โดย P04 (19.99M), P19 (4.79M) และ P06 (4.21M) มีขนาดใหญ่สุด</div>
-              <div><strong>So What:</strong> ความแตกต่างของขนาดข้อมูลสูงถึงแสนเท่า จึงต้องใช้สถาปัตยกรรม Streaming + Pre-aggregation</div>
-              <div><strong>Now What:</strong> เลือกเจาะลึกทีละชุดได้ในแท็บถัดไปภายใน ≤2 คลิก</div>
+              <div class="nar-row"><span class="nar-tag">สิ่งที่พบ</span><span>ชุดข้อมูลทั้งหมดมี 38,771,228 รายการ โดย P04 (19.99 ล้าน), P19 (4.79 ล้าน) และ P06 (4.21 ล้าน) มีขนาดใหญ่ที่สุด</span></div>
+              <div class="nar-row"><span class="nar-tag">ความหมาย</span><span>ขนาดข้อมูลแตกต่างกันกว่าแสนเท่า จึงประมวลผลล่วงหน้าเป็นไฟล์สรุปเพื่อความเร็วในการเปิดดู</span></div>
+              <div class="nar-row"><span class="nar-tag">แนวทางต่อ</span><span>คลิกเลือกชุดข้อมูลด้านล่างเพื่อดูสถิติเชิงลึกและกราฟเฉพาะชุดได้ทันที</span></div>
             </div>
           </article>
           <article class="card chart-card">
             <div class="card-head">
-              <h3>จำนวนเรคอร์ดแยกตามโดเมนข้อมูล (Top 10 โดเมน)</h3>
-              <p class="muted">ใช้ Horizontal Bar Chart เพื่อเปรียบเทียบค่าตัวเลขข้ามหมวดหมู่ได้ชัดเจน (เกณฑ์ 3.5.3.1.2)</p>
+              <h3>ปริมาณข้อมูลแยกตามกลุ่มโดเมน (Top 10 โดเมน)</h3>
+              <p class="muted">จัดเรียงจากมากไปน้อยเพื่อเปรียบเทียบน้ำหนักข้อมูลในแต่ละกลุ่มสาขา</p>
             </div>
             <div id="chartOverviewDomains" class="chart-box"></div>
             <div class="narrative-box">
-              <div><strong>What:</strong> โดเมนการเงินและข้อร้องเรียน (51.6%) และสื่อดิจิทัล (12.4%) ครองสัดส่วนใหญ่สุด</div>
-              <div><strong>So What:</strong> ชุดข้อมูลครอบคลุมครบทุกกลุ่มปัญหาจริง ทั้งธุรกรรม เมือง สิ่งแวดล้อม และประชากร</div>
-              <div><strong>Now What:</strong> กดที่การ์ดชุดข้อมูลด้านล่างเพื่อดูสถิติ Mean/Median/IQR/Outliers/Correlation</div>
+              <div class="nar-row"><span class="nar-tag">สิ่งที่พบ</span><span>กลุ่มการเงินและข้อร้องเรียน (51.6%) และสื่อดิจิทัล (12.4%) มีสัดส่วนจำนวนรายการมากที่สุด</span></div>
+              <div class="nar-row"><span class="nar-tag">ความหมาย</span><span>ชุดข้อมูลฝึกซ้อมครอบคลุมโจทย์ธุรกิจ เมือง สิ่งแวดล้อม และประชากรอย่างรอบด้าน</span></div>
+              <div class="nar-row"><span class="nar-tag">แนวทางต่อ</span><span>ใช้ช่องค้นหาหรือตัวกรองโดเมนด้านล่างเพื่อเข้าถึงชุดข้อมูลที่ต้องการภายใน 1 คลิก</span></div>
             </div>
           </article>
         </div>
@@ -156,19 +174,19 @@
           <div class="toolbar">
             <div>
               <h2>ดัชนีชุดข้อมูลฝึกซ้อมทั้งหมด (20 ชุด)</h2>
-              <p class="muted">คลิกการ์ดใดก็ได้เพื่อ Drill-down ดูสถิติเชิงลึก, Histogram, Boxplot, Correlation และ Data Dictionary</p>
+              <p class="muted">เลือกรายการที่ต้องการเพื่อดูสถิติเชิงพรรณนา กราฟการกระจายตัว ค่าผิดปกติ และพจนานุกรมข้อมูล</p>
             </div>
             <div class="toolbar-controls">
               <input id="searchInput" class="input" type="search" placeholder="ค้นหารหัส, ชื่อชุดข้อมูล, หรือโดเมน..." />
               <select id="domainFilter" class="select">
-                <option value="ALL">ทุกโดเมน</option>
+                <option value="ALL">ทุกกลุ่มโดเมน</option>
               </select>
               <select id="sortSelect" class="select">
                 <option value="code">เรียงตามรหัส (P01–P20)</option>
-                <option value="rows_desc">เรียงตามจำนวนแถว (มาก→น้อย)</option>
+                <option value="rows_desc">เรียงตามจำนวนรายการ (มาก→น้อย)</option>
                 <option value="size_desc">เรียงตามขนาดไฟล์ (มาก→น้อย)</option>
               </select>
-              <button id="resetOverviewFilterBtn" class="btn-chip" type="button">รีเซ็ตตัวกรอง</button>
+              <button id="resetOverviewFilterBtn" class="btn-chip" type="button">ล้างตัวกรอง</button>
             </div>
           </div>
           <div id="datasetCardsGrid" class="dataset-grid"></div>
@@ -179,25 +197,25 @@
       <section id="tab-explorer" class="tab-panel">
         <div class="breadcrumb-bar no-print">
           <button id="backToOverviewBtn" class="btn-chip" type="button">← กลับหน้าภาพรวม</button>
-          <nav class="breadcrumb" aria-label="เส้นทางตำแหน่ง">
-            <a href="#overview" data-nav-overview>หน้าแรก (Overview)</a>
-            <span>›</span>
+          <nav class="breadcrumb" aria-label="ตำแหน่งปัจจุบัน">
+            <a href="#overview" data-nav-overview>ภาพรวม</a>
+            <span>/</span>
             <span>ชุดข้อมูลฝึกซ้อม</span>
-            <span>›</span>
+            <span>/</span>
             <strong id="breadcrumbCode">P01</strong>
           </nav>
         </div>
 
         <div class="card selector-card no-print">
           <div class="selector-head">
-            <span class="muted">เลือกชุดข้อมูลอย่างรวดเร็ว (≤2 คลิก):</span>
-            <span id="explorerQuickTitle" class="mono bold"></span>
+            <span class="muted">เลือกชุดข้อมูล:</span>
+            <span id="explorerQuickTitle" class="bold"></span>
           </div>
           <div id="datasetPillBar" class="pill-bar"></div>
         </div>
 
         <div id="explorerBody">
-          <div class="loading-box">กำลังโหลดข้อมูลชุดฝึกซ้อม...</div>
+          <div class="loading-box"><span class="spinner"></span>กำลังโหลดข้อมูลชุดฝึกซ้อม...</div>
         </div>
       </section>
 
@@ -205,50 +223,50 @@
       <section id="tab-rules" class="tab-panel">
         <article class="card">
           <div class="card-head">
-            <h2>การตรวจสอบคุณภาพข้อมูล 4 มิติ (เกณฑ์ระดับชาติ 3.2.2 &amp; 3.5.1)</h2>
-            <p class="muted">ประเมินครบทั้ง Completeness, Accuracy, Consistency และ Timeliness พร้อมหลักฐานตรวจสอบย้อนกลับได้</p>
+            <h2>กรอบการตรวจสอบคุณภาพข้อมูล 4 มิติ (เกณฑ์ระดับชาติ ข้อ 3.2.2 &amp; 3.5.1)</h2>
+            <p class="muted">ประเมินและรับรองความพร้อมใช้งานของข้อมูลก่อนนำไปวิเคราะห์ตามมาตรฐานวิชาชีพ</p>
           </div>
           <div class="caution-grid">
             <div class="caution-item">
-              <h4>1. Completeness (ความครบถ้วน)</h4>
-              <p>ตรวจครบทุก 38,771,228 แถว (0 แถวตกหล่น) รายงาน %Missing รายคอลัมน์ พร้อมแยกเหตุผลขาดหายจริง (เช่น P17 ต้นไม้ตาย, P07 คำร้องยังไม่ปิด) และไม่เติมค่าหายเป็น 0</p>
+              <h4>1. ความครบถ้วน (Completeness)</h4>
+              <p>ตรวจครบทุก 38,771,228 รายการ (ไม่ตกหล่น) รายงานอัตราค่าว่างรายคอลัมน์ พร้อมแยกสาเหตุที่ค่าว่างตามบริบทจริงโดยไม่เติมศูนย์</p>
             </div>
             <div class="caution-item">
-              <h4>2. Accuracy (ความถูกต้อง)</h4>
-              <p>แปลงวันที่ Excel serial ใน P01 เป็น ISO-8601, แก้ IEEE-754 float noise, ถอดเครื่องหมาย <code>'</code> หน้าโค้ด P06, ตรวจจับ Outliers ด้วยทั้ง IQR และ Z-score (|z| &gt; 3)</p>
+              <h4>2. ความถูกต้อง (Accuracy)</h4>
+              <p>แปลงรูปแบบวันที่ Excel ใน P01 เป็น ISO-8601 แก้ค่าทศนิยมคลาดเคลื่อน ถอดเครื่องหมาย <code>'</code> หน้าโค้ด P06 และตรวจค่าผิดปกติด้วย IQR และ Z-score</p>
             </div>
             <div class="caution-item">
-              <h4>3. Consistency (ความสอดคล้อง)</h4>
-              <p>เติมหัวตาราง P02 (16 คอลัมน์), แก้ชื่อคอลัมน์ซ้ำ P05, แปลง <code>NA</code>/<code>?</code> เป็นช่องว่างมาตรฐาน, ตรวจสมดุลคีย์และ Referential Integrity (เช่น <code>S000=SA01+02+03</code> ใน P12, One-Hot ใน P16)</p>
+              <h4>3. ความสอดคล้อง (Consistency)</h4>
+              <p>เติมหัวตาราง P02 (16 คอลัมน์) แก้ชื่อคอลัมน์ซ้ำ P05 ปรับโทเคน <code>NA</code>/<code>?</code> ให้เป็นมาตรฐาน และตรวจความถูกต้องของคีย์และสมดุลผลรวมทุกชุด</p>
             </div>
             <div class="caution-item">
-              <h4>4. Timeliness (ความเป็นปัจจุบัน)</h4>
-              <p>อ้างอิงดัชนีฉบับปรับปรุง 20 ธ.ค. 2569 และระบุช่วงเวลาจริงของทุกชุดข้อมูล (ถึง ม.ค. 2025 / ปรับปรุง P20 เป็น UCI Census-Income ตรงตาม PDF ล่าสุด)</p>
+              <h4>4. ความเป็นปัจจุบัน (Timeliness)</h4>
+              <p>อ้างอิงดัชนีชุดฝึกซ้อมฉบับปรับปรุง 20 ธันวาคม 2569 และปรับข้อมูล P20 ให้ตรงกับชุด UCI Census-Income (KDD) ล่าสุด</p>
             </div>
             <div class="caution-item">
-              <h4>5. Duplicate &amp; Key Audit (3.5.1.1.5)</h4>
-              <p>ตรวจอัตราแถวซ้ำทั้งตาราง (Exact Row Hash 64-bit) และตรวจความเป็นเอกลักษณ์ของคีย์หลักใน P02, P03, P04, P07, P11, P13, P14, P17 ครบทุกชุด</p>
+              <h4>5. การตรวจข้อมูลซ้ำและคีย์ (Duplicates &amp; Keys)</h4>
+              <p>ตรวจสอบอัตราแถวซ้ำทั้งตารางและคีย์หลักของทุกชุดข้อมูล โดยคงธุรกรรมจริงไว้ครบถ้วนเพื่อไม่ให้ยอดรวมบิดเบือน</p>
             </div>
             <div class="caution-item">
-              <h4>6. Reproducible Pipeline (3.5.1.3.2)</h4>
-              <p>ขั้นตอนทำซ้ำได้ 100% ด้วย Python 3.14.10 (Zero-Dependency): <code>clean_datasets.py</code> → <code>build_dashboard_data.py</code> พร้อมสคริปต์สำรอง <code>run_local.bat</code></p>
+              <h4>6. ขั้นตอนทำซ้ำได้ (Reproducible Pipeline)</h4>
+              <p>ประมวลผลด้วย Python 3.14.10 มาตรฐานทั้งหมด (<code>clean_datasets.py</code> → <code>build_dashboard_data.py</code>) พร้อมสคริปต์รันออฟไลน์สำรอง</p>
             </div>
           </div>
         </article>
 
         <article class="card">
           <div class="card-head">
-            <h2>ความสอดคล้องของเอกสาร 3 แหล่ง (Cross-Source Reconciliation)</h2>
-            <p class="muted">เทียบ skill59-practice-index.pdf (20 ธ.ค. 2569) · README_P07-P20.md · ไฟล์จริงใน data/ และ data_cleaned/</p>
+            <h2>การตรวจสอบความสอดคล้องระหว่างเอกสารอ้างอิง 3 แหล่ง</h2>
+            <p class="muted">เปรียบเทียบดัชนี PDF (20 ธ.ค. 2569) · เอกสาร README เดิม · ไฟล์ข้อมูลจริงในระบบ</p>
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
                   <th>ประเด็นตรวจสอบ</th>
-                  <th>skill59-practice-index.pdf</th>
-                  <th>README_P07-P20.md</th>
-                  <th>ไฟล์คลีน (data_cleaned/)</th>
+                  <th>ดัชนีชุดข้อมูล (PDF)</th>
+                  <th>เอกสาร README_P07-P20.md</th>
+                  <th>ไฟล์หลังทำความสะอาด</th>
                   <th>แนวทางอ้างอิงที่ถูกต้อง</th>
                 </tr>
               </thead>
@@ -256,23 +274,23 @@
                 <tr>
                   <td><strong>ความครอบคลุม</strong></td>
                   <td>P01–P20 (20 ชุด)</td>
-                  <td>เฉพาะ P07–P20 (14 ชุด)</td>
-                  <td>ครบ P01.csv–P20.csv</td>
-                  <td>ดู Data Dictionary ของ P01–P20 ได้ครบในแท็บที่ 2</td>
+                  <td>ระบุเฉพาะ P07–P20 (14 ชุด)</td>
+                  <td>ครบทั้ง P01.csv–P20.csv</td>
+                  <td>ตรวจสอบรายละเอียดและพจนานุกรมข้อมูลของทั้ง 20 ชุดได้ที่แท็บที่ 2</td>
                 </tr>
                 <tr>
                   <td><strong>ชุดข้อมูล P20</strong></td>
                   <td>UCI Census-Income (KDD) · 299,285</td>
                   <td>USPTO PatentsView (ยังไม่มี)</td>
                   <td>UCI Census-Income (KDD) 299,285 × 42</td>
-                  <td>ยึดตาม PDF ฉบับ 20 ธ.ค. 2569 และไฟล์จริง P20.csv</td>
+                  <td>อ้างอิงตาม PDF ฉบับ 20 ธ.ค. 2569 และไฟล์ข้อมูลจริง P20.csv</td>
                 </tr>
                 <tr>
-                  <td><strong>จำนวนแถวรวม</strong></td>
-                  <td>P01–P03, P06–P20 ระบุชัด; P04–P05 ตามตัวกรอง</td>
+                  <td><strong>จำนวนรายการรวม</strong></td>
+                  <td>P01–P03, P06–P20 ระบุจำนวนชัด</td>
                   <td>ระบุจำนวน P07–P19</td>
-                  <td>ตรงกับ PDF 100% ทุกชุด (รวม 38,771,228 แถว)</td>
-                  <td>ยืนยันการคลีนแบบไม่ตกหล่น (Diff = 0 แถว)</td>
+                  <td>ตรงกับ PDF 100% (รวม 38,771,228 แถว)</td>
+                  <td>คงจำนวนแถวเดิมครบถ้วนหลังทำความสะอาด (ส่วนต่าง 0 แถว)</td>
                 </tr>
               </tbody>
             </table>
@@ -281,22 +299,22 @@
 
         <article class="card">
           <div class="card-head">
-            <h2>ตารางตรวจสอบคุณภาพ ความสมบูรณ์ แถวซ้ำ และ Integrity รายชุด (P01–P20)</h2>
-            <p class="muted">คลิกชื่อรหัสเพื่อเปิดดูรายงานเจาะลึกและสถิติ IQR/Z-score ของชุดนั้น</p>
+            <h2>ตารางตรวจสอบความครบถ้วน ข้อมูลซ้ำ และความถูกต้องรายชุด (P01–P20)</h2>
+            <p class="muted">กดรหัสชุดข้อมูลเพื่อเปิดหน้ารายงานเชิงลึกของชุดนั้น หรือดาวน์โหลดไฟล์ตัวอย่าง 50 แถวเพื่อทดสอบเร็ว</p>
           </div>
           <div class="table-wrap">
             <table class="data-table" id="auditTable">
               <thead>
                 <tr>
                   <th>รหัส</th>
-                  <th>ไฟล์ต้นฉบับ → คลีน</th>
-                  <th class="num">แถวก่อน → หลัง</th>
-                  <th class="num">Completeness</th>
+                  <th>ไฟล์ต้นฉบับ → ไฟล์คลีน</th>
+                  <th class="num">จำนวนแถว (ก่อน → หลัง)</th>
+                  <th class="num">ความสมบูรณ์</th>
                   <th class="num">แถวซ้ำ (%)</th>
-                  <th class="num">IQR Outliers</th>
-                  <th>การตรวจ Key / Integrity</th>
+                  <th class="num">ค่าผิดปกติ (IQR)</th>
+                  <th>การตรวจคีย์ / ความสอดคล้อง</th>
                   <th class="num">ผ่าน (%)</th>
-                  <th>ตัวอย่าง CSV</th>
+                  <th>ไฟล์ตัวอย่าง</th>
                 </tr>
               </thead>
               <tbody id="auditTableBody"></tbody>
@@ -306,80 +324,80 @@
 
         <article class="card">
           <div class="card-head">
-            <h2>ขั้นตอนและคำสั่งทำซ้ำได้ (Reproducible Pipeline &amp; Dependencies)</h2>
-            <p class="muted">ทำงานด้วย Python Standard Library (3.14.10) ไม่ต้องติดตั้งไลบรารีเสริม</p>
+            <h2>ขั้นตอนและคำสั่งประมวลผลที่ทำซ้ำได้ (Reproducible Commands)</h2>
+            <p class="muted">ใช้ Python Standard Library เวอร์ชัน 3.14.10 โดยไม่ต้องติดตั้งไลบรารีภายนอกเพิ่มเติม</p>
           </div>
-          <pre class="code-block"><code># 1) คลีนข้อมูลทั้ง 20 ชุดแบบ Lossless (data/ -> data_cleaned/) พร้อมตรวจสอบซ้ำทุกแถว
+          <pre class="code-block"><code># ขั้นตอนที่ 1: ทำความสะอาดข้อมูลทั้ง 20 ชุดแบบไม่ตกหล่น (data/ -> data_cleaned/)
 python "C:\Ai udon\scripts\clean_datasets.py"
 
-# 2) คำนวณสถิติ Mean/Median/Std/IQR/P95, Histogram, Correlation, Duplicates และ Sample 50 แถว
+# ขั้นตอนที่ 2: คำนวณสถิติเชิงลึก กราฟ และสร้างไฟล์ตัวอย่าง 50 แถว
 python "C:\Ai udon\scripts\build_dashboard_data.py"
 
-# 3) รันเว็บแดชบอร์ดสำรองบนเครื่อง (หากไม่มีอินเทอร์เน็ต)
+# ขั้นตอนที่ 3: เปิดใช้งานแดชบอร์ดบนเครื่องสำรอง (Local Fallback)
 .\run_local.bat</code></pre>
         </article>
       </section>
 
-      <!-- TAB 4: INFOGRAPHIC USER MANUAL (Criterion 3.2.1.5 #2) -->
+      <!-- TAB 4: INFOGRAPHIC USER MANUAL -->
       <section id="tab-manual" class="tab-panel">
         <article class="card">
           <div class="toolbar">
             <div>
-              <span class="pill pill-neutral">Deliverable #2 · Infographic User Manual</span>
-              <h2>อินโฟกราฟิกคู่มือการใช้งานระบบและแนวคิดการวิเคราะห์ข้อมูล</h2>
-              <p class="muted">สรุปขั้นตอนใช้งานเว็บไซต์และการเตรียม–สำรวจ–นำเสนอข้อมูลสำหรับผู้ใช้งานทั่วไปและคณะกรรมการ</p>
+              <span class="pill pill-neutral">เอกสารแนบหมายเลข 2 · คู่มือการใช้งาน</span>
+              <h2>อินโฟกราฟิกขั้นตอนการทำงานและคู่มือการใช้งานเว็บไซต์</h2>
+              <p class="muted">สรุปแนวทางการเตรียมข้อมูล การวิเคราะห์สถิติ และขั้นตอนใช้งานแดชบอร์ดสำหรับผู้ใช้ทั่วไปและคณะกรรมการ</p>
             </div>
-            <button id="printManualBtn" class="btn-primary no-print" type="button">พิมพ์ / ดาวน์โหลดคู่มือ PDF</button>
+            <button id="printManualBtn" class="btn-primary no-print" type="button">พิมพ์ / บันทึกคู่มือ PDF</button>
           </div>
 
           <div class="infographic-flow">
             <div class="info-step">
-              <div class="info-num">01</div>
-              <h3>เตรียม &amp; ตรวจคุณภาพ</h3>
-              <p>นำเข้าไฟล์ดิบ 20 ชุด (7.99 GB) ตรวจ 4 มิติ (Completeness, Accuracy, Consistency, Timeliness) เติม header P02 แก้ชื่อซ้ำ P05 และแปลงวันที่/โค้ดโดยไม่ลบแถวแม้แต่แถวเดียว</p>
-              <span class="pill pill-success">38,771,228 แถวครบ 100%</span>
+              <div class="info-num">ขั้นตอน 01</div>
+              <h3>เตรียมและตรวจคุณภาพ</h3>
+              <p>นำเข้าข้อมูลดิบ 20 ชุด (7.99 GB) ตรวจ 4 มิติ เติมหัวตาราง P02 แก้ชื่อซ้ำ P05 และจัดรูปแบบมาตรฐานโดยคงจำนวนแถวครบ 100%</p>
+              <span class="pill pill-success">ครบ 38,771,228 รายการ</span>
             </div>
-            <div class="info-arrow">→</div>
+            <div class="info-arrow" aria-hidden="true">→</div>
             <div class="info-step">
-              <div class="info-num">02</div>
-              <h3>สำรวจ &amp; สถิติเชิงลึก</h3>
-              <p>คำนวณ Mean, Median, SD, IQR, P95 ครบทั้ง 20 ชุด สร้าง Histogram &amp; Boxplot อย่างน้อย 2 ตัวแปร และคำนวณ Pearson Correlation พร้อมตรวจ Outliers (IQR &amp; Z-score)</p>
-              <span class="pill pill-neutral">20/20 ชุดมีสถิติ &amp; กราฟครบ</span>
+              <div class="info-num">ขั้นตอน 02</div>
+              <h3>สำรวจและวิเคราะห์สถิติ</h3>
+              <p>คำนวณค่ากลาง การกระจาย ตัวเลขสถิติ 20 ชุด สร้าง Histogram, Boxplot, Heatmap และเปรียบเทียบแบบแบ่งชั้น (Stratified)</p>
+              <span class="pill pill-neutral">ครอบคลุมทุกชุด P01–P20</span>
             </div>
-            <div class="info-arrow">→</div>
+            <div class="info-arrow" aria-hidden="true">→</div>
             <div class="info-step">
-              <div class="info-num">03</div>
-              <h3>สื่อสารบนแดชบอร์ด</h3>
-              <p>จัดโครงสร้าง Overview → Detail (≤3 คลิกถึงคำตอบ) ใส่คำอธิบาย "What → So What → Now What" ใต้ทุกกราฟ มีค้นหา กรอง รีเซ็ต และปุ่มส่งออก Sample CSV / Data Dictionary / PDF</p>
-              <span class="pill pill-neutral">TTI &lt; 1 วินาที</span>
+              <div class="info-num">ขั้นตอน 03</div>
+              <h3>สื่อสารผ่านแดชบอร์ด</h3>
+              <p>จัดโครงสร้างจากภาพรวมสู่รายละเอียด พร้อมคำอธิบาย 3 ส่วน (สิ่งที่พบ · ความหมาย · แนวทางต่อ) และปุ่มส่งออก CSV / PDF</p>
+              <span class="pill pill-neutral">ตอบสนองไว ≤ 1 วินาที</span>
             </div>
-            <div class="info-arrow">→</div>
+            <div class="info-arrow" aria-hidden="true">→</div>
             <div class="info-step">
-              <div class="info-num">04</div>
-              <h3>นำเสนอ &amp; แผนสำรอง</h3>
-              <p>ใช้งานบน Vercel Cloud เป็นหลัก พร้อมบัญชีทดสอบกรรมการ (<code>judge / skill59</code>) สไลด์นำเสนอ 10 หน้าในตัว (แท็บ 5) และสคริปต์รันออฟไลน์ <code>run_local.bat</code></p>
-              <span class="pill pill-success">พร้อมตรวจ &amp; พรีเซนต์ทันที</span>
+              <div class="info-num">ขั้นตอน 04</div>
+              <h3>ตรวจสอบและนำเสนอ</h3>
+              <p>ใช้งานออนไลน์บน Vercel ด้วยบัญชี <code>judge / skill59</code> พร้อมสไลด์ 10 หน้าในระบบและไฟล์รันสำรอง <code>run_local.bat</code></p>
+              <span class="pill pill-success">พร้อมตรวจประเมินจริง</span>
             </div>
           </div>
 
           <div class="caution-grid" style="margin-top: 1.25rem;">
             <div class="caution-item">
-              <h4>วิธีใช้งานสำหรับกรรมการ (Quick Guide 3 ขั้น)</h4>
-              <p>1) ลงชื่อเข้าใช้ด้วย <code>judge / skill59</code><br/>2) ดูภาพรวมทั้ง 20 ชุดที่แท็บ 1 หรือใช้ตัวกรองค้นหา<br/>3) คลิกการ์ดชุดข้อมูลเพื่อเปิด Histogram, Boxplot, Correlation, Outliers และส่งออก CSV/PDF</p>
+              <h4>วิธีเข้าใช้งานสำหรับคณะกรรมการ (3 ขั้น)</h4>
+              <p>1) ลงชื่อเข้าใช้ด้วยบัญชี <code>judge / skill59</code><br/>2) ตรวจภาพรวมและค้นหาชุดข้อมูลในแท็บแรก<br/>3) คลิกการ์ดเพื่อดูกราฟ สถิติ และส่งออกไฟล์ CSV / PDF</p>
             </div>
             <div class="caution-item">
-              <h4>คำแนะนำการอ่านค่าสถิติบนเว็บ</h4>
-              <p>เมื่อข้อมูลเบ้ขวาสูง (เช่น ราคาบ้าน P02, ยอดเข้าชม P19) ให้ดู <strong>Median และ IQR/P95</strong> ควบคู่กับ Mean และสังเกตแถบ <em>What → So What → Now What</em> ใต้ทุกภาพ</p>
+              <h4>หลักการอ่านค่าสถิติบนรายงาน</h4>
+              <p>สำหรับข้อมูลที่กระจายตัวเบ้ขวาสูง ควรพิจารณามัธยฐาน (Median) และช่วงควอไทล์ (IQR) ควบคู่กับค่าเฉลี่ย (Mean) เสมอ</p>
             </div>
             <div class="caution-item">
-              <h4>การรองรับข้อผิดพลาดและสถานะ</h4>
-              <p>หากค้นหาไม่พบ ระบบแสดงกล่องแจ้งเตือนพร้อมปุ่ม <strong>รีเซ็ตตัวกรอง</strong> ทันที และสามารถสลับโหมดมืด/สว่างได้จากมุมขวาบน</p>
+              <h4>การรองรับสถานะผิดปกติ</h4>
+              <p>เมื่อกรองแล้วไม่พบข้อมูล ระบบจะแสดงคำแนะนำพร้อมปุ่มล้างตัวกรองทันที และมีหน้าต่างสาธิตสถานะ Loading / Error ที่แถบด้านบน</p>
             </div>
           </div>
         </article>
       </section>
 
-      <!-- TAB 5: PRESENTATION DECK (Criteria 3.5.7 - 3.5.8) -->
+      <!-- TAB 5: PRESENTATION DECK -->
       <section id="tab-slides" class="tab-panel">
         <article class="card slides-toolbar no-print">
           <div class="slides-controls">
@@ -388,10 +406,10 @@ python "C:\Ai udon\scripts\build_dashboard_data.py"
             <button id="nextSlideBtn" class="btn-outline-dark" type="button">สไลด์ถัดไป →</button>
           </div>
           <div class="slides-controls">
-            <span class="pill pill-neutral">⏱ จับเวลานำเสนอ (เกณฑ์ 5–10 นาที): <strong id="timerDisplay" class="mono">00:00</strong></span>
+            <span class="pill pill-neutral">เวลาการนำเสนอ (5–10 นาที): <strong id="timerDisplay" class="mono">00:00</strong></span>
             <button id="timerToggleBtn" class="btn-chip" type="button">เริ่มจับเวลา</button>
-            <button id="timerResetBtn" class="btn-chip" type="button">รีเซ็ต</button>
-            <button id="printSlidesBtn" class="btn-primary" type="button">พิมพ์สไลด์ทั้ง 10 หน้า (PDF)</button>
+            <button id="timerResetBtn" class="btn-chip" type="button">รีเซ็ตเวลา</button>
+            <button id="printSlidesBtn" class="btn-primary" type="button">พิมพ์สไลด์ 10 หน้า (PDF)</button>
           </div>
         </article>
 
@@ -401,8 +419,8 @@ python "C:\Ai udon\scripts\build_dashboard_data.py"
 
     <footer class="footer no-print">
       <div class="container footer-inner">
-        <span>รายการ 59 | ทักษะการวิเคราะห์ข้อมูล ระดับ ปวช. · เกณฑ์การแข่งขัน 2568–2572</span>
-        <span>แหล่งข้อมูลฝึกซ้อม P01–P20 · ฉบับปรับปรุง 20 ธันวาคม 2569 · โปรดให้เครดิตแหล่งต้นทางเมื่อนำไปใช้</span>
+        <span>รายการที่ 59 | ทักษะการวิเคราะห์ข้อมูล ระดับประกาศนียบัตรวิชาชีพ (ปวช.) · ปีการศึกษา 2568–2572</span>
+        <span>ดัชนีชุดข้อมูลฝึกซ้อม P01–P20 · ฉบับปรับปรุง 20 ธันวาคม 2569</span>
       </div>
     </footer>
   </div>
