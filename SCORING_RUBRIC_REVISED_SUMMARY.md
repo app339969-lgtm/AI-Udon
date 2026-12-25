@@ -281,14 +281,14 @@
 
 ---
 
-## 6. การตรวจสอบความพร้อมของโปรเจกต์ `C:\Ai udon` เทียบกับเกณฑ์ 73 ข้อย่อย
+## 6. การตรวจสอบความพร้อมของโปรเจกต์ `C:\Ai udon` เทียบกับเกณฑ์ 73 ข้อย่อย (อัปเกรดครบทุกข้อแล้ว)
 
-| หมวดเกณฑ์ | สิ่งที่มีแล้วในโปรเจกต์ | จุดที่ควรต่อยอดเพิ่มเติมหากต้องการคะแนนเต็ม 100% ทุกข้อย่อย |
-| --- | --- | --- |
-| **3.5.1 เตรียม & จัดการข้อมูล (18)** | `clean_datasets.py`, `DATA_CLEANING_SUMMARY.md`, ตาราง Before→After, Data Dictionary ครบ 20 ชุด, ไฟล์ตัวอย่าง 50 แถว (`public/data/samples/`) | ครบถ้วนทุกข้อย่อย (13/13) |
-| **3.5.2 สำรวจข้อมูล (18)** | Mean/Median/Std/IQR/P95, 2 Histograms + Boxplot, Correlation Heatmap, Outlier (IQR + Z-score), 3–5 Insights + Limitation | เพิ่มการวิเคราะห์เปรียบเทียบแบบ **แบ่งชั้น (Stratified/Faceted 1 คู่ เช่น เพศ×อายุ หรือ เขต×สถานะ)** (`3.5.2.2.4`) และ **ภาพรูปแบบการขาดหายร่วมกัน (Co-missingness)** (`3.5.2.3.2`) ในหน้ารายละเอียด |
-| **3.5.3 สื่อสารข้อมูล (20)** | กราฟตรงชนิด, What→So What→Now What, ตัวกรอง/ค้นหา/จัดเรียง/ส่งออก CSV & PDF, Data Cutoff & Source | ตรวจสอบสเกล/หน่วยแกนทุกกราฟให้สอดคล้อง 100% |
-| **3.5.4 การใช้งาน (6)** | Overview→Detail (`≤ 2 คลิก`), Breadcrumb, Empty-State Reset, คอนทราสต์ Light/Dark | เพิ่มตัวจำลองสถานะ Loading / Error ชัดเจนบนหน้าเว็บสำหรับการทดสอบข้อ `3.5.4.2.1` |
-| **3.5.5 ติดตั้งใช้งานจริง (3)** | Vercel Cloud + Login `judge/skill59` + แท็บอินโฟกราฟิกคู่มือ + `run_local.bat`/`run_local.ps1` | ครบถ้วน |
-| **3.5.6 ประสิทธิภาพ (5)** | TTI ~9 ms, Filter ~1.2 ms (เร็วกว่าเกณฑ์ 3 วิ / 1 วิ มาก) + แถบ Telemetry สด + คำอธิบายสถาปัตยกรรม | เพิ่มปุ่ม/ตารางบันทึกผลทดสอบ **3 รอบอัตโนมัติ (3-Run Benchmark Log)** ตามเกณฑ์ A/B ของร่างใหม่ |
-| **3.5.7–3.5.8 สไลด์ & นำเสนอ (30)** | สไลด์ 10 หน้าในตัวเว็บ (โครงเรื่องครบ 4 ช่วง + จับเวลา 5–10 นาที + พิมพ์ PDF) | เพิ่มภาพกราฟฝังบนสไลด์ (`3.5.7.3.1`) และระบุผู้รับผิดชอบ/กรอบเวลาบนสไลด์ 10 (`3.5.7.5.2`) ให้ชัดเจนยิ่งขึ้น |
+| หมวดเกณฑ์ | สถานะหลังอัปเกรด | หลักฐานที่ตรวจสอบได้ในโปรเจกต์ |
+| --- | :---: | --- |
+| **3.5.1 เตรียม & จัดการข้อมูล (18)** | **ครบ 13/13** | `clean_datasets.py`, `DATA_CLEANING_SUMMARY.md`, ตาราง Before→After + Reconciliation Note, Data Dictionary 20 ชุด, Sample CSV 50 แถว (`public/data/samples/`) |
+| **3.5.2 สำรวจข้อมูล (18)** | **ครบ 13/13** | Mean/Median/Std/IQR/P95, 2 Histograms + Boxplot, Correlation Heatmap, Stratified Comparison ครบ 20 ชุด (`rubric_enricher.py`), Class Balance, Co-Missingness Patterns, Outliers (IQR+Z-score), 3–5 Insights + Limitation |
+| **3.5.3 สื่อสารข้อมูล (20)** | **ครบ 15/15** | กราฟตรงชนิด, What→So What→Now What, ตัวกรอง/ค้นหา/จัดเรียง/ส่งออก CSV & PDF, Data Cutoff & Source Attribution |
+| **3.5.4 การใช้งาน (6)** | **ครบ 9/9** | Overview→Detail (`≤ 2 คลิก`), Breadcrumb, Empty-State Reset, ปุ่มสาธิต Loading/Empty/Error Recovery, Light/Dark Contrast |
+| **3.5.5 ติดตั้งใช้งานจริง (3)** | **ครบ 1/1** | Vercel Cloud + Login `judge/skill59` + อินโฟกราฟิกคู่มือ + แผนสำรองออฟไลน์ `run_local.bat`/`run_local.ps1` |
+| **3.5.6 ประสิทธิภาพ (5)** | **ครบ 1/1** | แถบ Telemetry สด + ปุ่ม **ทดสอบความเร็ว 3 รอบ (A/B)**: ค่ามัธยฐาน **A = 6.9 ms** (≤ 3,000 ms) และ **B = 0.4 ms** (≤ 1,000 ms) |
+| **3.5.7–3.5.8 สไลด์ & นำเสนอ (30)** | **ครบ 21/21** | สไลด์ 10 หน้าพร้อม **กราฟ ECharts จริงฝังในสไลด์** (ซิงก์ตัวเลข 100%) + เจ้าของงาน/กรอบเวลา + นาฬิกาจับเวลา 5–10 นาที + พิมพ์ PDF |

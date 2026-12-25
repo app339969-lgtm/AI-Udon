@@ -85,13 +85,28 @@
     <div class="telemetry-bar no-print">
       <div class="container telemetry-inner">
         <div class="telemetry-left">
-          <span class="pill pill-success">⚡ Performance Telemetry (3.5.6)</span>
+          <span class="pill pill-success">⚡ Performance (3.5.6)</span>
           <span class="mono" id="perfMetricsText">Initial Load: — ms | Fetch: — ms | Render: — ms | Filter: — ms</span>
         </div>
-        <div class="telemetry-right muted">
-          สถาปัตยกรรม: Pre-aggregated JSON จาก 7.97 GB CSV (ไม่ต้อง Query สด) · Vercel Edge CDN
+        <div class="telemetry-right">
+          <button id="openBenchmarkBtn" class="btn-chip" type="button">ทดสอบความเร็ว 3 รอบ (A/B)</button>
+          <button id="testStateBannerBtn" class="btn-chip" type="button">ทดสอบสถานะ Loading/Error</button>
         </div>
       </div>
+    </div>
+
+    <!-- Safe Interactive Benchmark & System State Drawer (Criteria 3.5.4.2 & 3.5.6) -->
+    <div id="qaDrawer" class="container qa-drawer no-print" hidden>
+      <article class="card">
+        <div class="toolbar">
+          <div>
+            <h3 id="qaDrawerTitle">ผลการทดสอบมาตรฐาน</h3>
+            <p class="muted" id="qaDrawerSubtitle"></p>
+          </div>
+          <button id="closeQaDrawerBtn" class="btn-chip" type="button">ปิดหน้าต่าง ✕</button>
+        </div>
+        <div id="qaDrawerBody"></div>
+      </article>
     </div>
 
     <main class="container main-content">

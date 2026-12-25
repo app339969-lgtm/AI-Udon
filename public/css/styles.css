@@ -289,6 +289,30 @@ code {
 
 .telemetry-left { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 
+.telemetry-right { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.qa-drawer { margin-top: 1rem; }
+.qa-drawer[hidden] { display: none !important; }
+
+.slide-chart-box {
+  width: 100%;
+  height: 230px;
+  margin-top: 0.55rem;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
 /* Main */
 .main-content { padding-top: 1.35rem; padding-bottom: 3rem; }
 

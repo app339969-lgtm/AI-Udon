@@ -24,6 +24,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from rubric_metadata import DATASET_CATALOG, describe_column
+from rubric_enricher import make_enricher
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
@@ -2126,11 +2127,13 @@ def process_dataset(audit: dict, clean_dir: str, out_dir: str) -> dict:
     code = DATASET_CATALOG[fname]["code"]
     path = os.path.join(clean_dir, fname)
     step_fn, finish_fn = AGGREGATORS[fname]()
+    enrich_step, enrich_finish = make_enricher(fname)
 
     ncols = audit["cols_out"]
     empty_counts = [0] * ncols
     samples: list[list[str]] = [[] for _ in range(ncols)]
     row_hashes = array.array("Q")
+    miss_pattern_counter: Counter[int] = Counter()
     sample_rows_50: list[list[str]] = []
     rows = 0
 
@@ -2142,13 +2145,17 @@ def process_dataset(audit: dict, clean_dir: str, out_dir: str) -> dict:
             if len(sample_rows_50) < 50:
                 sample_rows_50.append(row)
             row_hashes.append(row_hash_64(row))
+            mask = 0
             for i in range(ncols):
                 v = row[i]
                 if v == "":
                     empty_counts[i] += 1
+                    mask |= 1 << i
                 elif len(samples[i]) < 3 and v not in samples[i]:
                     samples[i].append(v[:60])
+            miss_pattern_counter[mask] += 1
             step_fn(row)
+            enrich_step(row)
 
     # Write 50-row fast-test sample CSV (3.5.1.3.3)
     samples_dir = os.path.join(out_dir, "samples")
@@ -2163,12 +2170,22 @@ def process_dataset(audit: dict, clean_dir: str, out_dir: str) -> dict:
     del row_hashes
 
     analytics = finish_fn(rows)
+    enriched = enrich_finish(rows)
     meta = DATASET_CATALOG[fname]
 
     columns_schema = []
+    var_type_counts = {"numeric": 0, "categorical": 0, "datetime": 0, "empty": 0}
     for i in range(ncols):
         non_null = rows - empty_counts[i]
         dtype = infer_dtype_quick(samples[i], non_null)
+        if dtype in ("integer", "float"):
+            var_type_counts["numeric"] += 1
+        elif dtype == "datetime/date":
+            var_type_counts["datetime"] += 1
+        elif dtype == "empty":
+            var_type_counts["empty"] += 1
+        else:
+            var_type_counts["categorical"] += 1
         desc, unit = describe_column(headers[i], dtype)
         columns_schema.append(
             {
@@ -2184,13 +2201,48 @@ def process_dataset(audit: dict, clean_dir: str, out_dir: str) -> dict:
             }
         )
 
+    # Co-missingness patterns (3.5.2.3.2)
+    complete_rows = miss_pattern_counter.get(0, 0)
+    any_missing_rows = rows - complete_rows
+    pattern_list = []
+    for mask, cnt in miss_pattern_counter.most_common(12):
+        if mask == 0:
+            continue
+        cols_in_mask = [headers[i] for i in range(ncols) if (mask >> i) & 1]
+        label = " + ".join(cols_in_mask[:4]) + (f" (+{len(cols_in_mask)-4} cols)" if len(cols_in_mask) > 4 else "")
+        pattern_list.append({
+            "label": label,
+            "cols_count": len(cols_in_mask),
+            "count": cnt,
+            "pct": round(cnt / max(1, rows) * 100.0, 2),
+        })
+        if len(pattern_list) >= 8:
+            break
+
+    missing_patterns = {
+        "complete_rows": complete_rows,
+        "complete_pct": round(complete_rows / max(1, rows) * 100.0, 2),
+        "any_missing_rows": any_missing_rows,
+        "any_missing_pct": round(any_missing_rows / max(1, rows) * 100.0, 2),
+        "unique_patterns": len([m for m in miss_pattern_counter if m != 0]),
+        "patterns": pattern_list,
+    }
+
     st = audit["stats"]
     na_conv = st["na_tokens_normalized"] + st["qmarks_normalized"]
     total_cells = rows * ncols
     completeness_pct = round((total_cells - sum(empty_counts)) / max(1, total_cells) * 100.0, 2)
+    max_col_miss_pct = max((c["missing_pct"] for c in columns_schema), default=0.0)
 
-    # Before -> After comparison table
+    # Before -> After comparison & statistical reconciliation note (3.5.1.2.4)
     before_missing_tokens = sum(empty_counts) - na_conv
+    primary_stat = analytics["numeric_stats"][0] if analytics["numeric_stats"] else None
+    recon_note = (
+        f"ยืนยันจำนวนแถวตรงกัน {audit['rows_in']:,} → {rows:,} (ส่วนต่าง 0 แถว); "
+        f"ไม่เติมค่าหายเป็น 0 จึงไม่บิดเบือนค่ากลาง"
+        + (f" ({primary_stat['name']}: Mean={primary_stat['mean']:,}, Median={primary_stat['median']:,})" if primary_stat else "")
+        + (f"; แปลง {na_conv:,} โทเคน NA/? ให้เป็นว่างมาตรฐาน" if na_conv > 0 else "")
+    )
     before_after = {
         "rows_before": audit["rows_in"],
         "rows_after": rows,
@@ -2203,6 +2255,8 @@ def process_dataset(audit: dict, clean_dir: str, out_dir: str) -> dict:
         "empty_cells_before": max(0, before_missing_tokens),
         "empty_cells_after": sum(empty_counts),
         "completeness_pct": completeness_pct,
+        "max_col_missing_pct": max_col_miss_pct,
+        "reconciliation_note": recon_note,
     }
 
     dataset_payload = {
@@ -2225,6 +2279,7 @@ def process_dataset(audit: dict, clean_dir: str, out_dir: str) -> dict:
         "output_bytes": audit["output_bytes"],
         "rows": rows,
         "cols": ncols,
+        "var_type_counts": var_type_counts,
         "completeness_pct": completeness_pct,
         "malformed_rows": audit["malformed_rows"],
         "cleaning_stats": st,
@@ -2236,6 +2291,9 @@ def process_dataset(audit: dict, clean_dir: str, out_dir: str) -> dict:
         "recommendations": meta["recommendations"],
         "limitation": meta["limitation"],
         "highlights": analytics["highlights"],
+        "class_balance": enriched["class_balance"],
+        "missing_patterns": missing_patterns,
+        "stratified_chart": enriched["stratified"],
         "numeric_stats": analytics["numeric_stats"],
         "correlation": analytics["correlation"],
         "charts": analytics["charts"],
