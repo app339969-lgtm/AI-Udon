@@ -20,7 +20,7 @@ DATA_DIR = ROOT_DIR / "public" / "data"
 OUTPUT_PDF = ROOT_DIR / "Skill59_Presentation_Slides.pdf"
 EDGE_EXE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 
-PALETTE = ["#0b4a38", "#1f7a5c", "#b45309", "#1d4ed8", "#7c3aed", "#0e7490"]
+PALETTE = ["#2563eb", "#0ea5e9", "#6366f1", "#10b981", "#f59e0b", "#0891b2"]
 
 
 def fmt_num(val: float | int) -> str:
@@ -109,7 +109,7 @@ def make_chart_option(chart_cfg: dict[str, Any], *, short_labels: bool = False) 
                 "position": "top",
                 "distance": 5,
                 "fontSize": 9,
-                "color": "#0b4a38",
+                "color": "#1e40af",
                 "backgroundColor": "rgba(255,255,255,0.88)",
                 "padding": [1, 3],
                 "borderRadius": 2,
@@ -538,7 +538,7 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
       width: 13.333in;
       height: 7.5in;
       background: #ffffff;
-      border-top: 8px solid #0b4a38;
+      border-top: 8px solid #2563eb;
       padding: 0.34in 0.48in 0.26in;
       display: flex;
       flex-direction: column;
@@ -548,14 +548,14 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
       break-after: page;
     }}
     .slide:last-child {{ page-break-after: auto; break-after: auto; }}
-    .slide-header {{ border-bottom: 1.5px solid #cbd5e1; padding-bottom: 0.12in; margin-bottom: 0.16in; }}
+    .slide-header {{ border-bottom: 1.5px solid #dbe4f0; padding-bottom: 0.12in; margin-bottom: 0.16in; }}
     .slide-kicker-row {{ display: flex; align-items: center; gap: 0.12in; margin-bottom: 0.06in; }}
     .kicker-pill {{
-      background: #0b4a38; color: #ffffff; font-size: 10.5pt; font-weight: 700;
-      padding: 2px 10px; border-radius: 4px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5); color: #ffffff; font-size: 10.5pt; font-weight: 700;
+      padding: 2px 10px; border-radius: 6px;
     }}
-    .kicker-sub {{ font-size: 11pt; font-weight: 600; color: #b45309; }}
-    .slide-title {{ font-size: 20.5pt; font-weight: 700; color: #08382a; line-height: 1.24; }}
+    .kicker-sub {{ font-size: 11pt; font-weight: 600; color: #0284c7; }}
+    .slide-title {{ font-size: 20.5pt; font-weight: 700; color: #0f172a; line-height: 1.24; }}
     .slide-body {{ flex: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }}
     .slide-footer {{
       border-top: 1px solid #e2e8f0; padding-top: 0.08in; margin-top: 0.12in;
@@ -563,45 +563,45 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
     }}
     .kpi-strip {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.16in; margin-bottom: 0.20in; }}
     .kpi-box {{
-      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #0b4a38;
-      border-radius: 8px; padding: 0.14in 0.16in;
+      background: #f8fafc; border: 1px solid #dbe4f0; border-left: 5px solid #2563eb;
+      border-radius: 10px; padding: 0.14in 0.16in;
     }}
-    .kpi-box.accent {{ background: #eef6f2; border-color: #9ec5b5; }}
-    .kpi-num {{ font-size: 20pt; font-weight: 700; color: #0b4a38; line-height: 1.15; }}
+    .kpi-box.accent {{ background: #eff6ff; border-color: #bfdbfe; }}
+    .kpi-num {{ font-size: 20pt; font-weight: 700; color: #1d4ed8; line-height: 1.15; }}
     .kpi-lbl {{ font-size: 10pt; color: #334155; margin-top: 4px; font-weight: 500; }}
     .two-col {{ display: grid; gap: 0.22in; height: 100%; align-items: stretch; }}
     .two-col.equal {{ grid-template-columns: 1fr 1fr; }}
     .two-col.chart-split {{ grid-template-columns: 0.95fr 1.15fr; }}
     .three-col {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.18in; height: 100%; }}
     .card {{
-      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
+      background: #ffffff; border: 1px solid #dbe4f0; border-radius: 12px;
       padding: 0.18in 0.20in; display: flex; flex-direction: column;
     }}
-    .card.soft {{ background: #f8fafc; border-color: #cbd5e1; }}
-    .card h3 {{ font-size: 13.5pt; font-weight: 700; color: #0b4a38; margin-bottom: 0.10in; border-left: 4px solid #0b4a38; padding-left: 8px; }}
+    .card.soft {{ background: #f8fafc; border-color: #dbe4f0; }}
+    .card h3 {{ font-size: 13.5pt; font-weight: 700; color: #1e3a8a; margin-bottom: 0.10in; border-left: 4px solid #2563eb; padding-left: 8px; }}
     .card ul {{ padding-left: 0.22in; font-size: 11.5pt; line-height: 1.48; color: #1e293b; }}
     .card ul li {{ margin-bottom: 0.08in; }}
     .card ul.compact-list {{ font-size: 11pt; line-height: 1.42; }}
     .card ul.compact-list li {{ margin-bottom: 0.06in; }}
     code {{
-      font-family: Consolas, monospace; font-size: 10pt; background: #f1f5f9;
-      padding: 1px 5px; border-radius: 4px; color: #0f172a; border: 1px solid #e2e8f0;
+      font-family: Consolas, monospace; font-size: 10pt; background: #eff6ff;
+      padding: 1px 5px; border-radius: 4px; color: #1d4ed8; border: 1px solid #dbeafe;
     }}
     .note-pill {{
-      margin-top: auto; background: #fef3c7; border: 1px solid #f59e0b; border-left: 4px solid #b45309;
-      border-radius: 6px; padding: 0.09in 0.12in; font-size: 10.5pt; color: #78350f; font-weight: 500;
+      margin-top: auto; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb;
+      border-radius: 8px; padding: 0.09in 0.12in; font-size: 10.5pt; color: #1e3a8a; font-weight: 500;
     }}
     .chart-card {{ padding: 0.14in 0.16in; background: #ffffff; }}
     .chart-head {{ font-size: 11.5pt; font-weight: 700; color: #0f172a; margin-bottom: 0.06in; text-align: center; }}
     .chart-box {{ width: 100%; flex: 1; min-height: 4.15in; }}
     .mini-table {{ width: 100%; border-collapse: collapse; font-size: 10.5pt; }}
-    .mini-table th {{ background: #0b4a38; color: #ffffff; text-align: left; padding: 7px 9px; font-weight: 600; }}
+    .mini-table th {{ background: #0f172a; color: #ffffff; text-align: left; padding: 7px 9px; font-weight: 600; }}
     .mini-table td {{ padding: 7px 9px; border-bottom: 1px solid #e2e8f0; vertical-align: top; line-height: 1.38; }}
     .mini-table tr:nth-child(even) td {{ background: #f8fafc; }}
     .mini-table.roadmap td {{ padding: 10px 10px; font-size: 11pt; }}
     .qa-bar {{
-      background: #eef6f2; border: 1px solid #9ec5b5; border-left: 5px solid #0b4a38;
-      border-radius: 8px; padding: 0.12in 0.16in; font-size: 11pt; color: #08382a;
+      background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #2563eb;
+      border-radius: 10px; padding: 0.12in 0.16in; font-size: 11pt; color: #1e3a8a;
     }}
     @media print {{
       body {{ background: #ffffff; }}

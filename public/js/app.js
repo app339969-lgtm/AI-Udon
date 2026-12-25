@@ -17,8 +17,8 @@ const state = {
   },
 };
 
-const PALETTE_LIGHT = ["#0d5c46", "#2563eb", "#d97706", "#0891b2", "#7c3aed", "#dc2626", "#059669", "#4f46e5"];
-const PALETTE_DARK = ["#34d399", "#60a5fa", "#fbbf24", "#22d3ee", "#a78bfa", "#f87171", "#2dd4bf", "#818cf8"];
+const PALETTE_LIGHT = ["#2563eb", "#0ea5e9", "#6366f1", "#10b981", "#f59e0b", "#ec4899", "#0891b2", "#8b5cf6"];
+const PALETTE_DARK = ["#38bdf8", "#818cf8", "#34d399", "#fbbf24", "#f472b6", "#22d3ee", "#60a5fa", "#a78bfa"];
 
 function fmtNum(n) {
   return Number(n).toLocaleString("th-TH");
@@ -46,10 +46,10 @@ function getChartThemeTokens() {
   const dark = isDark();
   return {
     palette: dark ? PALETTE_DARK : PALETTE_LIGHT,
-    textColor: dark ? "#eaf4ef" : "#0f241d",
-    mutedColor: dark ? "#9eb9ae" : "#476056",
-    splitLine: dark ? "#233830" : "#e3ece8",
-    tooltipBg: dark ? "#182822" : "#ffffff",
+    textColor: dark ? "#f1f5f9" : "#0f172a",
+    mutedColor: dark ? "#94a3b8" : "#475569",
+    splitLine: dark ? "#263349" : "#e2e8f0",
+    tooltipBg: dark ? "#182234" : "#ffffff",
   };
 }
 
@@ -240,7 +240,7 @@ function renderCorrelationOption(corr) {
       orient: "horizontal",
       left: "center",
       bottom: 0,
-      inRange: { color: ["#dc2626", "#f8fafc", "#0d5c46"] },
+      inRange: { color: isDark() ? ["#fb7185", "#1e293b", "#38bdf8"] : ["#e11d48", "#f8fafc", "#2563eb"] },
       textStyle: { color: t.mutedColor, fontSize: 10 },
     },
     series: [{
