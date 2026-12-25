@@ -136,7 +136,7 @@ def capture_web_screenshots() -> dict[str, str]:
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
 
-    proc, sock = _open_edge_cdp(f"http://127.0.0.1:{port_http}/", port=9239, window_size="1360,780")
+    proc, sock = _open_edge_cdp(f"http://127.0.0.1:{port_http}/", port=9239, window_size="1280,740")
     msg_id = 0
 
     def cdp(method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -197,12 +197,12 @@ def capture_web_screenshots() -> dict[str, str]:
 
 
 def build_manual_html(shots: dict[str, str]) -> str:
-    """Build a crisp single-page A4 Portrait Quick User Manual."""
+    """Build an ultra-clear, easy-to-explain 1-page A4 Portrait User Manual."""
     return f"""<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <title>คู่มือการใช้งานเว็บไซต์ (ฉบับย่อ 1 หน้า) — รายการที่ 59</title>
+  <title>คู่มือการใช้งานเว็บไซต์ (เข้าใจง่าย 1 หน้า) — รายการที่ 59</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -216,8 +216,8 @@ def build_manual_html(shots: dict[str, str]) -> str:
       font-family: 'Sarabun', 'Noto Sans Thai', 'Segoe UI', sans-serif;
       color: #0f172a;
       background: #e2e8f0;
-      font-size: 9.6pt;
-      line-height: 1.44;
+      font-size: 10pt;
+      line-height: 1.46;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }}
@@ -225,7 +225,7 @@ def build_manual_html(shots: dict[str, str]) -> str:
       width: 8.27in;
       height: 11.69in;
       background: #ffffff;
-      padding: 0.34in 0.40in 0.28in;
+      padding: 0.34in 0.42in 0.28in;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -234,99 +234,128 @@ def build_manual_html(shots: dict[str, str]) -> str:
     .hero {{
       background: linear-gradient(135deg, #0b1120 0%, #16223b 62%, #1e3a8a 100%);
       color: #ffffff;
-      border-radius: 10px;
-      padding: 0.16in 0.22in;
+      border-radius: 12px;
+      padding: 0.17in 0.22in;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.16in;
+      gap: 0.18in;
     }}
-    .hero-eyebrow {{ font-size: 8.6pt; color: #7dd3fc; font-weight: 600; }}
-    .hero-title {{ font-size: 15.5pt; font-weight: 700; line-height: 1.22; margin-top: 2px; }}
-    .hero-sub {{ font-size: 9.2pt; color: rgba(255,255,255,0.88); margin-top: 2px; }}
-    .hero-url {{
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(125,211,252,0.4);
-      border-radius: 8px; padding: 8px 12px; text-align: right; flex-shrink: 0;
-      font-size: 8.8pt; line-height: 1.45;
+    .hero-eyebrow {{ font-size: 8.8pt; color: #7dd3fc; font-weight: 600; }}
+    .hero-title {{ font-size: 16pt; font-weight: 700; line-height: 1.24; margin-top: 2px; }}
+    .hero-sub {{ font-size: 9.6pt; color: rgba(255,255,255,0.90); margin-top: 3px; }}
+    .access-pill {{
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(125,211,252,0.45);
+      border-radius: 9px;
+      padding: 9px 13px;
+      text-align: left;
+      flex-shrink: 0;
+      font-size: 9.2pt;
+      line-height: 1.5;
     }}
-    .hero-url strong {{ color: #7dd3fc; display: block; font-size: 9.6pt; }}
+    .access-pill strong {{ color: #7dd3fc; }}
 
-    .steps-grid {{
+    .flow-3 {{
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.10in;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 0.08in;
+      align-items: stretch;
     }}
     .step-card {{
       background: #f8fafc;
       border: 1px solid #dbe4f0;
-      border-top: 3px solid #2563eb;
-      border-radius: 8px;
-      padding: 0.10in 0.11in;
+      border-top: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 0.11in 0.13in;
     }}
-    .step-num {{
-      display: inline-block; background: #2563eb; color: #ffffff;
-      font-size: 8pt; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-bottom: 4px;
+    .step-badge {{
+      display: inline-block;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
     }}
-    .step-card h4 {{ font-size: 10pt; font-weight: 700; color: #0f172a; margin-bottom: 3px; }}
-    .step-card p {{ font-size: 8.8pt; color: #334155; line-height: 1.38; }}
+    .step-card h4 {{ font-size: 11pt; font-weight: 700; color: #0f172a; margin-bottom: 4px; }}
+    .step-card p {{ font-size: 9.3pt; color: #334155; line-height: 1.42; }}
+    .flow-arrow {{
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16pt; font-weight: 700; color: #2563eb;
+    }}
 
     .shots-grid {{
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.12in;
+      gap: 0.14in;
     }}
     .shot-frame {{
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       background: #f1f5f9;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }}
-    .shot-frame img {{ width: 100%; height: 1.98in; object-fit: cover; object-position: top; display: block; }}
+    .shot-frame img {{ width: 100%; height: auto; display: block; }}
     .shot-cap {{
-      background: #f8fafc; border-top: 1px solid #e2e8f0;
-      padding: 4px 8px; font-size: 8.3pt; color: #475569; text-align: center; font-weight: 600;
+      background: #eff6ff; border-top: 1px solid #dbeafe;
+      padding: 5px 10px; font-size: 8.8pt; color: #1e3a8a; text-align: center; font-weight: 600;
     }}
 
-    .two-col {{ display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0.12in; }}
     .card {{
       background: #ffffff;
       border: 1px solid #dbe4f0;
-      border-radius: 9px;
-      padding: 0.11in 0.14in;
+      border-radius: 10px;
+      padding: 0.12in 0.16in;
     }}
     .card.soft {{ background: #f8fafc; }}
     .card h3 {{
-      font-size: 10.6pt; font-weight: 700; color: #1e3a8a;
-      border-left: 3.5px solid #2563eb; padding-left: 7px; margin-bottom: 6px;
+      font-size: 11pt; font-weight: 700; color: #1e3a8a;
+      border-left: 4px solid #2563eb; padding-left: 8px; margin-bottom: 7px;
     }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 8.8pt; }}
-    th {{ background: #0f172a; color: #ffffff; text-align: left; padding: 4px 7px; font-weight: 600; }}
-    td {{ padding: 4px 7px; border-bottom: 1px solid #e2e8f0; vertical-align: top; line-height: 1.35; }}
-    tr:nth-child(even) td {{ background: #f8fafc; }}
-    ul {{ padding-left: 0.17in; font-size: 9pt; }}
-    li {{ margin-bottom: 3px; line-height: 1.38; }}
-    code {{
-      font-family: Consolas, monospace; font-size: 8.6pt; background: #eff6ff;
-      color: #1d4ed8; padding: 0.5px 4px; border-radius: 3px; border: 1px solid #dbeafe;
+    .tabs-explain {{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.08in 0.18in;
+      font-size: 9.4pt;
     }}
+    .tab-item {{
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      line-height: 1.4;
+    }}
+    .tab-item strong {{ color: #1d4ed8; display: block; font-size: 9.8pt; margin-bottom: 1px; }}
 
-    .bottom-bar {{
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0.12in;
+    .bottom-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.14in; }}
+    ul {{ padding-left: 0.18in; font-size: 9.3pt; }}
+    li {{ margin-bottom: 4px; line-height: 1.42; }}
+    code {{
+      font-family: Consolas, monospace; font-size: 8.8pt; background: #eff6ff;
+      color: #1d4ed8; padding: 1px 5px; border-radius: 4px; border: 1px solid #dbeafe;
     }}
-    .tip-box {{
-      background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb;
-      border-radius: 8px; padding: 0.09in 0.12in; font-size: 8.8pt; color: #1e3a8a; line-height: 1.4;
+    .offline-card {{
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 0.12in 0.16in;
+      font-size: 9.3pt;
+      line-height: 1.46;
     }}
-    .offline-box {{
-      background: #0f172a; color: #e2e8f0; border-radius: 8px;
-      padding: 0.09in 0.12in; font-size: 8.8pt; line-height: 1.4;
+    .offline-card h3 {{
+      font-size: 11pt; font-weight: 700; color: #7dd3fc;
+      border-left: 4px solid #38bdf8; padding-left: 8px; margin-bottom: 7px;
     }}
-    .offline-box strong {{ color: #7dd3fc; }}
-    .offline-box code {{ background: rgba(255,255,255,0.12); color: #ffffff; border-color: rgba(255,255,255,0.2); }}
+    .offline-card code {{
+      background: rgba(255,255,255,0.14); color: #ffffff; border-color: rgba(255,255,255,0.22);
+    }}
 
     .page-footer {{
       border-top: 1px solid #e2e8f0; padding-top: 5px;
-      display: flex; justify-content: space-between; font-size: 8.2pt; color: #64748b;
+      display: flex; justify-content: space-between; font-size: 8.4pt; color: #64748b;
     }}
     @media print {{
       body {{ background: #ffffff; }}
@@ -336,100 +365,101 @@ def build_manual_html(shots: dict[str, str]) -> str:
 </head>
 <body>
 <section class="page">
-  <!-- 1. Hero -->
+  <!-- 1. Hero + Quick Login Info -->
   <header class="hero">
     <div>
-      <div class="hero-eyebrow">รายการที่ 59 · ทักษะการวิเคราะห์ข้อมูล ระดับ ปวช.</div>
-      <div class="hero-title">คู่มือการใช้งานเว็บแดชบอร์ดวิเคราะห์ข้อมูล (P01–P20)</div>
-      <div class="hero-sub">สรุปจบใน 1 หน้า: วิธีเข้าสู่ระบบ การดูข้อมูล 20 ชุด การส่งออกไฟล์ และโหมดออฟไลน์</div>
+      <div class="hero-eyebrow">รายการที่ 59 · ทักษะการวิเคราะห์ข้อมูล (ปวช.)</div>
+      <div class="hero-title">คู่มือการใช้งานเว็บแดชบอร์ด (ฉบับเข้าใจง่าย)</div>
+      <div class="hero-sub">เปิดเว็บไม่เป็นก็ทำตามได้ทันที — สรุปวิธีเข้าใช้งาน ดูกราฟ และโหลดไฟล์จบในหน้าเดียว</div>
     </div>
-    <div class="hero-url">
-      เว็บออนไลน์: <strong>https://ai-udon.vercel.app</strong>
-      ออฟไลน์: <code>run_local.bat</code> &rarr; <code>127.0.0.1:8080</code>
+    <div class="access-pill">
+      <div><strong>เปิดเว็บ:</strong> https://ai-udon.vercel.app</div>
+      <div><strong>รหัสเข้าเว็บ:</strong> judge / skill59</div>
+      <div><strong>รหัสสำรอง:</strong> analyst / skill59</div>
     </div>
   </header>
 
-  <!-- 2. 4 Quick Steps -->
-  <div class="steps-grid">
+  <!-- 2. Simple 3-Step Flow -->
+  <div class="flow-3">
     <div class="step-card">
-      <span class="step-num">ขั้นที่ 1</span>
-      <h4>ลงชื่อเข้าใช้</h4>
-      <p>กดปุ่ม <strong>“กรอกข้อมูล”</strong> หน้าบัญชี <code>judge / skill59</code> หรือ <code>analyst / skill59</code> แล้วกด <strong>เข้าสู่ระบบ</strong></p>
+      <span class="step-badge">ขั้นตอนที่ 1</span>
+      <h4>เข้าสู่ระบบ (5 วินาที)</h4>
+      <p>เปิดเว็บแล้วกดปุ่ม <strong>“กรอกข้อมูล”</strong> หลังชื่อบัญชีกรรมการ จากนั้นกดปุ่ม <strong>“เข้าสู่ระบบ”</strong> ได้เลย</p>
     </div>
+    <div class="flow-arrow">&rarr;</div>
     <div class="step-card">
-      <span class="step-num">ขั้นที่ 2</span>
-      <h4>ดูภาพรวม &amp; ค้นหา</h4>
-      <p>ตรวจตัวเลขรวม 38.77 ล้านแถว พิมพ์ค้นหา/กรองหมวดหมู่ แล้ว <strong>คลิกการ์ด P01–P20</strong> เพื่อเจาะลึก</p>
+      <span class="step-badge">ขั้นตอนที่ 2</span>
+      <h4>เลือกดูชุดข้อมูล (P01–P20)</h4>
+      <p>ในหน้าแรกจะเห็นภาพรวม 38.77 ล้านแถว พิมพ์ค้นหาชื่อที่ต้องการ แล้ว <strong>คลิกที่การ์ด</strong> เพื่อเจาะลึก</p>
     </div>
+    <div class="flow-arrow">&rarr;</div>
     <div class="step-card">
-      <span class="step-num">ขั้นที่ 3</span>
-      <h4>เจาะลึก &amp; ส่งออก</h4>
-      <p>อ่าน 4 ส่วน (ข้อค้นพบ, สถิติ, กราฟ, พจนานุกรม) และกดโหลด <strong>CSV 50 แถว</strong> หรือ <strong>พิมพ์ PDF</strong></p>
-    </div>
-    <div class="step-card">
-      <span class="step-num">ขั้นที่ 4</span>
-      <h4>ตรวจมาตรฐาน &amp; ความเร็ว</h4>
-      <p>ดูตารางตรวจ 20 ชุดในแท็บ <strong>มาตรฐานคุณภาพ</strong> และกด <strong>ทดสอบประสิทธิภาพ 3 รอบ</strong> ด้านบน</p>
+      <span class="step-badge">ขั้นตอนที่ 3</span>
+      <h4>อ่านกราฟ &amp; โหลดไฟล์</h4>
+      <p>ดูสรุปผล 3 บรรทัดใต้กราฟ (<strong>สิ่งที่พบ · ความหมาย · แนวทางต่อ</strong>) และกดโหลด Excel (CSV) หรือ PDF</p>
     </div>
   </div>
 
-  <!-- 3. 2 Live Screenshots -->
+  <!-- 3. Two Clear Screenshots -->
   <div class="shots-grid">
     <div class="shot-frame">
-      <img src="data:image/png;base64,{shots['overview']}" alt="หน้าภาพรวมและคุณภาพข้อมูล" />
-      <div class="shot-cap">หน้า 1 · แท็บ “ภาพรวมและคุณภาพข้อมูล” (KPI, ผลคลีน, กราฟรวม, การ์ด P01–P20)</div>
+      <img src="data:image/png;base64,{shots['overview']}" alt="หน้าภาพรวม" />
+      <div class="shot-cap">หน้าแรก: ดูภาพรวมทั้งหมด · กรองข้อมูล · คลิกเลือก P01–P20</div>
     </div>
     <div class="shot-frame">
-      <img src="data:image/png;base64,{shots['explorer']}" alt="หน้าวิเคราะห์รายชุด P04" />
-      <div class="shot-cap">หน้า 2 · แท็บ “วิเคราะห์รายชุดข้อมูล” (ปุ่มสลับ P01–P20, โหลด CSV, สถิติ &amp; กราฟ)</div>
+      <img src="data:image/png;base64,{shots['explorer']}" alt="หน้าเจาะลึก P04" />
+      <div class="shot-cap">หน้าเจาะลึก: สลับ P01–P20 · อ่านกราฟง่ายๆ · โหลด CSV / PDF</div>
     </div>
   </div>
 
-  <!-- 4. Menu + Buttons Guide -->
-  <div class="two-col">
-    <div class="card">
-      <h3>เมนู 4 แท็บหลัก &amp; ปุ่มสำคัญบนเว็บ</h3>
-      <table>
-        <thead><tr><th style="width:34%;">เมนู / ปุ่ม</th><th>การใช้งาน</th></tr></thead>
-        <tbody>
-          <tr><td><strong>1. ภาพรวมและคุณภาพข้อมูล</strong></td><td>ดู KPI รวม, ผลคลีน Before→After และค้นหาชุดข้อมูล P01–P20</td></tr>
-          <tr><td><strong>2. วิเคราะห์รายชุดข้อมูล</strong></td><td>ดู Insights, สถิติ Mean/Median/IQR/P95, กราฟ 4 มิติ และพจนานุกรม</td></tr>
-          <tr><td><strong>3. มาตรฐานคุณภาพ &amp; ขั้นตอน</strong></td><td>ดูกฎห้ามลบค่าจริง (P11/P17/P19) และตาราง Audit ครบ 20 ชุด</td></tr>
-          <tr><td><strong>4. คู่มือการใช้งาน</strong></td><td>ดูผังขั้นตอนอินโฟกราฟิก 4 ขั้นตอนบนหน้าเว็บ</td></tr>
-          <tr><td><strong>พิมพ์ PDF / โหมดมืด</strong></td><td>บันทึกหน้ารายงานปัจจุบันเป็น PDF หรือสลับธีมมืด–สว่าง</td></tr>
-          <tr><td><strong>ทดสอบ 3 รอบ / สถานะระบบ</strong></td><td>กดทดสอบความเร็ว (&le;3 วิ / &le;1 วิ) และจำลอง Empty/Error Recovery</td></tr>
-        </tbody>
-      </table>
+  <!-- 4. Plain-Language Guide to the 4 Tabs -->
+  <div class="card">
+    <h3>4 หน้าหลักบนแถบเมนู ใช้ทำอะไรบ้าง?</h3>
+    <div class="tabs-explain">
+      <div class="tab-item">
+        <strong>1. ภาพรวมและคุณภาพข้อมูล</strong>
+        ดูตัวเลขรวมทั้งหมด ผลก่อน–หลังล้างข้อมูล และเลือกเปิดดูทั้ง 20 ชุดข้อมูล
+      </div>
+      <div class="tab-item">
+        <strong>2. วิเคราะห์รายชุดข้อมูล (P01–P20)</strong>
+        เจาะลึกทีละชุด: สรุปข้อค้นพบ ตัวเลขสถิติ กราฟวิเคราะห์ และคำอธิบายทุกช่องข้อมูล
+      </div>
+      <div class="tab-item">
+        <strong>3. มาตรฐานคุณภาพ &amp; ขั้นตอน</strong>
+        อธิบายจุดที่ห้ามลบค่าผิด (เช่น -1 ของ P11) พร้อมตารางตรวจเช็กครบ 20 ชุดในหน้าเดียว
+      </div>
+      <div class="tab-item">
+        <strong>4. คู่มือการใช้งาน (ในหน้าเว็บ)</strong>
+        สรุปขั้นตอนการทำงาน 4 ขั้นตอนแบบภาพอินโฟกราฟิก พร้อมปุ่มสั่งพิมพ์เก็บไว้ดูได้
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Helpful Buttons + Offline & Companion Files -->
+  <div class="bottom-grid">
+    <div class="card soft">
+      <h3>ปุ่มตัวช่วยที่ใช้ง่ายและได้ใช้บ่อย</h3>
+      <ul>
+        <li><strong>พิมพ์ / บันทึก PDF:</strong> กดมุมขวาบนเพื่อสั่งพิมพ์หน้าที่เปิดอยู่ได้ทันที</li>
+        <li><strong>โหมดมืด / สว่าง:</strong> ปรับสีหน้าจอและกราฟให้สบายตา</li>
+        <li><strong>ทดสอบประสิทธิภาพ 3 รอบ:</strong> กดวัดความเร็วเว็บโชว์ผลสดทันที</li>
+        <li><strong>รีเซ็ตตัวกรอง:</strong> หากค้นหาไม่เจอ กดปุ่มนี้เพื่อกลับมาแสดงครบ 20 ชุด</li>
+        <li><strong>โหลด CSV (50 แถว):</strong> โหลดไฟล์ตัวอย่างไปเปิดดูใน Excel ได้ทันที</li>
+      </ul>
     </div>
 
-    <div class="card soft">
-      <h3>บัญชีทดสอบ &amp; วิธีใช้งานสำคัญ</h3>
+    <div class="offline-card">
+      <h3>กรณีไม่มีอินเทอร์เน็ต &amp; เอกสารคู่กัน</h3>
       <ul>
-        <li><strong>บัญชีกรรมการ:</strong> <code>judge</code> / รหัส <code>skill59</code></li>
-        <li><strong>บัญชีนักวิเคราะห์:</strong> <code>analyst</code> / รหัส <code>skill59</code></li>
-        <li><strong>สลับชุดข้อมูลเร็ว:</strong> กดปุ่มรหัส <code>P01</code>–<code>P20</code> แถวบนสุดในแท็บ 2</li>
-        <li><strong>โหลดไปเปิด Excel:</strong> กดปุ่ม <strong>CSV (50 แถว)</strong> หรือ <strong>พจนานุกรมข้อมูล</strong></li>
-        <li><strong>เมื่อค้นหาไม่พบ:</strong> กดปุ่ม <strong>“รีเซ็ตตัวกรองทั้งหมด”</strong> ที่ปรากฏขึ้น</li>
-        <li><strong>หลักอ่านค่าสถิติ:</strong> ข้อมูลเบ้สูงให้ดู <strong>Median &amp; P95</strong> คู่ Mean เสมอ</li>
+        <li><strong>เปิดใช้งานแบบออฟไลน์:</strong> เข้าโฟลเดอร์ <code>C:\\Ai udon</code> แล้วดับเบิลคลิกไฟล์ <code>run_local.bat</code> จากนั้นเปิดเว็บ <code>http://127.0.0.1:8080</code> (ใช้งานได้เหมือนเว็บจริง 100%)</li>
+        <li><strong>ไฟล์สไลด์นำเสนอ (10 หน้า):</strong> เปิดไฟล์<br /><code>Skill59_Presentation_Slides.pdf</code></li>
+        <li><strong>ถ้าต้องการประมวลผลข้อมูลใหม่:</strong> รันไฟล์<br /><code>clean_datasets.py</code> ตามด้วย <code>build_dashboard_data.py</code></li>
       </ul>
     </div>
   </div>
 
-  <!-- 5. Offline + Companion Files -->
-  <div class="bottom-bar">
-    <div class="offline-box">
-      <strong>โหมดออฟไลน์ (กรณีไม่มีอินเทอร์เน็ต):</strong>
-      เข้าไปที่โฟลเดอร์ <code>C:\\Ai udon</code> แล้วดับเบิลคลิกไฟล์ <code>run_local.bat</code> จากนั้นเปิดเบราว์เซอร์ไปที่ <code>http://127.0.0.1:8080</code> ใช้งานได้ครบ 100%
-    </div>
-    <div class="tip-box">
-      <strong>เอกสารคู่กันในโฟลเดอร์หลัก:</strong><br />
-      • สไลด์นำเสนอ (10 หน้า 16:9): <code>Skill59_Presentation_Slides.pdf</code><br />
-      • อัปเดตข้อมูลใหม่: รัน <code>clean_datasets.py</code> &rarr; <code>build_dashboard_data.py</code>
-    </div>
-  </div>
-
   <footer class="page-footer">
-    <span>คู่มือการใช้งานเว็บไซต์ (ฉบับ 1 หน้า) · ระบบวิเคราะห์ชุดข้อมูล P01–P20</span>
+    <span>คู่มือการใช้งานเว็บไซต์ (ฉบับเข้าใจง่าย 1 หน้า) · รายการที่ 59 ทักษะการวิเคราะห์ข้อมูล (ปวช.)</span>
     <span>หน้า 1 / 1</span>
   </footer>
 </section>
