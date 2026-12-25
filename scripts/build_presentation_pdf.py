@@ -222,32 +222,33 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
         # Slide 1
         slide_shell(
             1,
-            "Title & Goal · ขอบเขตและเป้าหมายโครงการ",
-            "ระบบวิเคราะห์และสำรวจคุณภาพชุดข้อมูล P01–P20 แบบไม่สูญหายแม้แต่แถวเดียว",
+            "ภาพรวมและเป้าหมาย · Why & What",
+            "สรุปโครงการ: คลีนข้อมูล 20 ชุดให้สมบูรณ์ 100% พร้อมเว็บแดชบอร์ดวิเคราะห์",
             f"""
             <div class="kpi-strip">
-              <div class="kpi-box accent"><div class="kpi-num">{t['datasets']} ชุด</div><div class="kpi-lbl">ครอบคลุม P01–P20 (6 โดเมน)</div></div>
-              <div class="kpi-box"><div class="kpi-num">{fmt_num(t['rows_out'])}</div><div class="kpi-lbl">แถวข้อมูลครบถ้วน 100% (Diff = 0)</div></div>
-              <div class="kpi-box"><div class="kpi-num">{fmt_num(t['cols'])} คอลัมน์</div><div class="kpi-lbl">พร้อม Data Dictionary ทุกฟิลด์</div></div>
-              <div class="kpi-box"><div class="kpi-num">{fmt_gb(t['output_bytes'])}</div><div class="kpi-lbl">ข้อมูลหลังคลีน (เฉลี่ยสมบูรณ์ {t['avg_completeness_pct']}%)</div></div>
+              <div class="kpi-box accent"><div class="kpi-num">{t['datasets']} ชุด</div><div class="kpi-lbl">ครบทุกชุด P01–P20 (6 หมวด)</div></div>
+              <div class="kpi-box"><div class="kpi-num">{fmt_num(t['rows_out'])}</div><div class="kpi-lbl">จำนวนแถวครบ 100% (ไม่ตกหล่น)</div></div>
+              <div class="kpi-box"><div class="kpi-num">{fmt_num(t['cols'])} ช่อง</div><div class="kpi-lbl">มีคำอธิบายครบทุกคอลัมน์</div></div>
+              <div class="kpi-box"><div class="kpi-num">{fmt_gb(t['output_bytes'])}</div><div class="kpi-lbl">ข้อมูลหลังคลีน (สมบูรณ์ {t['avg_completeness_pct']}%)</div></div>
             </div>
             <div class="two-col equal">
               <div class="card">
-                <h3>ปัญหาและเป้าหมายหลัก (Problem & Goal)</h3>
+                <h3>1. ปัญหาที่เจอ และเป้าหมายของงานนี้</h3>
                 <ul>
-                  <li>ชุดข้อมูลฝึกซ้อม 20 ชุดมีขนาดรวม <strong>{fmt_gb(t['input_bytes'])}</strong> และมีปัญหาเชิงโครงสร้างหลายรูปแบบ (ไม่มี Header, ชื่อคอลัมน์ซ้ำ, รหัสปนเครื่องหมาย <code>'</code>, วันที่ Excel Serial)</li>
-                  <li><strong>เป้าหมายข้อที่ 1:</strong> คลีนข้อมูลทั้ง 20 ชุดแบบ Streaming ให้มีมาตรฐานเดียวกันโดย <strong>ห้ามทำข้อมูลตกหล่นแม้แต่รายการเดียว</strong></li>
-                  <li><strong>เป้าหมายข้อที่ 2:</strong> สร้างเว็บแดชบอร์ดออนไลน์ที่โหลดไว ตรวจสอบตัวเลขย้อนกลับได้ และแยกสไลด์นำเสนอเป็นเอกสารทางการฉบับนี้</li>
+                  <li><strong>ปัญหา:</strong> ข้อมูลดิบทั้ง 20 ชุดมีขนาดใหญ่เกือบ 8 GB ({fmt_gb(t['input_bytes'])}) และมีจุดผิดรูปหลายแบบ เช่น ไม่มีหัวตาราง วันที่ผิดรูป และรหัสติดเครื่องหมายเกิน</li>
+                  <li><strong>เป้าหมายข้อ 1:</strong> ทำความสะอาดข้อมูลให้ได้มาตรฐานเดียวกัน โดย <strong>ห้ามทำข้อมูลหายแม้แต่แถวเดียว</strong></li>
+                  <li><strong>เป้าหมายข้อ 2:</strong> สร้างเว็บแดชบอร์ดที่เปิดดูง่าย โหลดเร็ว และตรวจสอบตัวเลขย้อนกลับได้ทุกจุด</li>
                 </ul>
+                <div class="note-pill"><strong>จุดเล่าสำคัญ:</strong> เราไม่ได้แค่ทำเว็บสวย แต่คุมคุณภาพตั้งแต่ไฟล์ดิบครบทั้ง 38.77 ล้านแถว</div>
               </div>
               <div class="card soft">
-                <h3>ขอบเขตข้อมูลและสถาปัตยกรรม (Scope & Architecture)</h3>
+                <h3>2. ขอบเขตข้อมูล และจุดเด่นของระบบ</h3>
                 <ul>
-                  <li><strong>อ้างอิงโจทย์:</strong> ดัชนีชุดข้อมูลฉบับปรับปรุง {esc(pdf_updated)} (รายการ 59 ระดับ ปวช.)</li>
-                  <li><strong>Pipeline:</strong> <code>clean_datasets.py</code> + <code>build_dashboard_data.py</code> ประมวลผลครบ 100% ของแถว (ไม่สุ่มตัวอย่างเมื่อคำนวณสถิติ)</li>
-                  <li><strong>เว็บแดชบอร์ด:</strong> Static Edge บน Vercel + แผนสำรองออฟไลน์ (<code>run_local.bat</code>)</li>
-                  <li><strong>วันตัดยอดข้อมูล:</strong> {esc(cutoff)}</li>
+                  <li><strong>อ้างอิงโจทย์จริง:</strong> ครบ P01–P20 ตามดัชนีฉบับปรับปรุง {esc(pdf_updated)}</li>
+                  <li><strong>น่าเชื่อถือ 100%:</strong> คำนวณค่าสถิติและกราฟจาก <strong>ทุกแถวที่มีอยู่จริง</strong> ไม่ได้สุ่มตัวอย่างมาบางส่วน</li>
+                  <li><strong>พร้อมใช้งาน 2 ทาง:</strong> เปิดออนไลน์บน Vercel (<code>ai-udon.vercel.app</code>) และเปิดออฟไลน์ได้ด้วย <code>run_local.bat</code></li>
                 </ul>
+                <div class="note-pill"><strong>วันตัดยอดข้อมูล:</strong> {esc(cutoff)} (อัปเดตตรงกับไฟล์ในเครื่อง)</div>
               </div>
             </div>
             """,
@@ -255,31 +256,32 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
         # Slide 2
         slide_shell(
             2,
-            "Data Profiling & Quality Gate · การตรวจสุขภาพข้อมูลดิบ 4 มิติ",
-            "การตรวจสุขภาพข้อมูลดิบพบความผิดปกติ 8 จุด และค่าเฉพาะที่ห้ามแปลงโดยพลการ",
+            "ตรวจสุขภาพข้อมูลดิบ · ปัญหาที่แก้ vs ค่าจริงที่ห้ามแก้ผิด",
+            "พบจุดที่ต้องซ่อม 5 รูปแบบ และค่าเฉพาะ 4 จุดที่ “ห้ามลบหรือแปลงเป็นค่าว่าง”",
             """
             <div class="two-col equal">
               <div class="card">
-                <h3>ปัญหาโครงสร้างและรูปแบบในไฟล์ดิบ (Raw Issues)</h3>
+                <h3>จุดที่พังในไฟล์ดิบ → วิธีซ่อมให้สะอาด</h3>
                 <table class="mini-table">
-                  <thead><tr><th>ชุดข้อมูล</th><th>ปัญหาที่พบ</th><th>การแก้ไขอย่างปลอดภัย</th></tr></thead>
+                  <thead><tr><th>ชุด</th><th>ปัญหาที่เจอ</th><th>วิธีแก้ไข</th></tr></thead>
                   <tbody>
-                    <tr><td><strong>P02</strong></td><td>ไฟล์ CSV ไม่มีแถว Header</td><td>แทรกชื่อคอลัมน์ 16 ฟิลด์ รักษาแถวแรก £320,000</td></tr>
-                    <tr><td><strong>P05</strong></td><td>คอลัมน์ <code>TIME_PERIOD</code> ชื่อซ้ำ 2 จุด</td><td>เปลี่ยนเป็น <code>TIME_PERIOD_YEAR</code></td></tr>
-                    <tr><td><strong>P01</strong></td><td>วันที่แบบ Excel Serial + Float Noise</td><td>แปลง ISO-8601 และปัดเศษทศนิยม UnitPrice</td></tr>
-                    <tr><td><strong>P06</strong></td><td>มีเครื่องหมาย <code>'</code> นำหน้ารหัส M49/CPC</td><td>ถอด <code>'</code> ออกโดยคงเลข 0 นำหน้าครบ</td></tr>
-                    <tr><td><strong>P13, P20</strong></td><td>แทนค่าว่างด้วย <code>NA</code> และ <code>?</code></td><td>ปรับเป็นค่าว่างมาตรฐาน <code>""</code> (ไม่เติม 0)</td></tr>
+                    <tr><td><strong>P02</strong></td><td>ไม่มีแถวหัวตาราง</td><td>เติมหัวตาราง 16 ช่อง (รักษาแถวแรก £320,000)</td></tr>
+                    <tr><td><strong>P05</strong></td><td>ชื่อคอลัมน์ <code>TIME_PERIOD</code> ซ้ำ</td><td>เปลี่ยนช่องที่ 2 เป็น <code>TIME_PERIOD_YEAR</code></td></tr>
+                    <tr><td><strong>P01</strong></td><td>วันที่เป็นเลข Excel + เศษทศนิยม</td><td>แปลงเป็นปี-เดือน-วัน และปัดเศษราคาให้สวย</td></tr>
+                    <tr><td><strong>P06</strong></td><td>มีเครื่องหมาย <code>'</code> หน้าโค้ด</td><td>ถอด <code>'</code> ออก โดยยังเก็บเลข 0 ด้านหน้าไว้</td></tr>
+                    <tr><td><strong>P13, P20</strong></td><td>เขียนคำว่า <code>NA</code> หรือ <code>?</code></td><td>ปรับเป็นช่องว่างมาตรฐาน (ไม่เติม 0 แทน)</td></tr>
                   </tbody>
                 </table>
               </div>
               <div class="card soft">
-                <h3>หลักคุ้มกันข้อมูล: ค่าที่ห้ามแปลงเป็น Missing (Safeguards)</h3>
+                <h3>ค่าที่หน้าตาเหมือนผิด แต่ “เป็นข้อมูลจริง ห้ามแก้”</h3>
                 <ul>
-                  <li><strong>P11 Road Safety:</strong> ค่ารหัส <code>-1</code> คือรหัส “ไม่ระบุ/ไม่ได้บันทึก” ตามมาตรฐานกรมขนส่งอังกฤษ (STATS19) จึงคงไว้เป็นหมวดหมู่จริง</li>
-                  <li><strong>P17 NYC Street Trees:</strong> ค่า <code>None</code> ในคอลัมน์ <code>guards</code> / <code>steward</code> หมายถึง “ไม่มีเครื่องป้องกัน” ไม่ใช่ค่าว่าง</li>
-                  <li><strong>P19 Wikimedia Pageviews:</strong> ชื่อบทความ <code>NA</code>, <code>NaN</code>, <code>null</code> เป็นบทความจริง ห้ามปล่อยให้ตัวอ่าน CSV ตีความเป็น NaN</li>
-                  <li><strong>P20 Census-Income:</strong> ใช้โครงสร้าง 42 คอลัมน์ตรงตาม PDF ดัชนี (UCI Census-Income KDD) ต่างจาก README เก่า</li>
+                  <li><strong>P11 (อุบัติเหตุ):</strong> เลข <code>-1</code> ไม่ใช่ค่าเสีย แต่เป็นรหัสมาตรฐานอังกฤษที่แปลว่า “ไม่ระบุ” จึงต้องเก็บไว้</li>
+                  <li><strong>P17 (ต้นไม้ NYC):</strong> คำว่า <code>None</code> แปลว่า “ไม่มีรั้วป้องกัน” เป็นคำตอบจริง ไม่ใช่ช่องว่าง</li>
+                  <li><strong>P19 (Wikipedia):</strong> คำว่า <code>NA</code>, <code>NaN</code>, <code>null</code> คือ <strong>ชื่อบทความจริง</strong> ห้ามปล่อยให้โปรแกรมลบออก</li>
+                  <li><strong>P20 (สำมะโนประชากร):</strong> ยึดโครงสร้าง 42 คอลัมน์ตรงตามเอกสาร PDF โจทย์ล่าสุด</li>
                 </ul>
+                <div class="note-pill"><strong>จุดเล่าสำคัญ:</strong> เราเข้าใจบริบทข้อมูลก่อนคลีน จึงไม่เผลอลบข้อมูลสำคัญทิ้งโดยไม่รู้ตัว</div>
               </div>
             </div>
             """,
@@ -287,24 +289,23 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
         # Slide 3
         slide_shell(
             3,
-            "Method & Lossless Cleaning Pipeline · กระบวนการคลีนและพิสูจน์ผล",
-            "คลีนข้อมูลแบบ Streaming สำเร็จ 20/20 ไฟล์ คงจำนวนแถว 38,771,228 แถวเท่าเดิม 100%",
+            "วิธีคลีนข้อมูล · อ่านทีละแถวแบบไม่ให้ตกหล่น",
+            "คลีนครบ 20 ไฟล์สำเร็จ 100% — นำเข้า 38,771,228 แถว ส่งออกครบ 38,771,228 แถว",
             f"""
             <div class="two-col chart-split">
               <div class="card">
-                <h3>สรุปการปรับมาตรฐานเชิงปริมาณ (Before → After)</h3>
-                <ul class="compact-list">
-                  <li><strong>ถอด <code>'</code> หน้าโค้ด (P06):</strong> <strong>{fmt_num(t['apostrophes_stripped'])}</strong> เซลล์</li>
-                  <li><strong>แปลง <code>?</code> และ <code>NA</code> → <code>""</code>:</strong> <strong>{fmt_num(t['qmarks_normalized'] + t['na_normalized'])}</strong> เซลล์</li>
-                  <li><strong>แปลงวันที่ ISO-8601 (P01):</strong> <strong>{fmt_num(t['dates_converted'])}</strong> แถว</li>
-                  <li><strong>ตัดช่องว่างหัว-ท้าย (Trim):</strong> <strong>{fmt_num(t['cells_trimmed'])}</strong> เซลล์</li>
-                  <li><strong>แก้ Float Noise (P01):</strong> <strong>{fmt_num(t['floats_formatted'])}</strong> เซลล์</li>
-                  <li><strong>ตรวจจำนวนแถว:</strong> นำเข้า {fmt_num(t['rows_in'])} = ส่งออก {fmt_num(t['rows_out'])} (<code>malformed_rows = 0</code>)</li>
+                <h3>ระบบช่วยจัดการอะไรไปบ้าง?</h3>
+                <ul>
+                  <li><strong>ถอด <code>'</code> หน้าโค้ด (P06):</strong> แก้ไป <strong>{fmt_num(t['apostrophes_stripped'])}</strong> ช่อง</li>
+                  <li><strong>จัดรูปช่องว่าง (<code>?</code> / <code>NA</code>):</strong> แก้ไป <strong>{fmt_num(t['qmarks_normalized'] + t['na_normalized'])}</strong> ช่อง</li>
+                  <li><strong>จัดรูปวันที่ &amp; ทศนิยม (P01):</strong> <strong>{fmt_num(t['dates_converted'])}</strong> วันที่ · <strong>{fmt_num(t['floats_formatted'])}</strong> ตัวเลข</li>
+                  <li><strong>ตัดช่องว่างหัว-ท้าย (Trim):</strong> <strong>{fmt_num(t['cells_trimmed'])}</strong> ช่อง</li>
+                  <li><strong>ผลตรวจแถว:</strong> เข้า = ออก ({fmt_num(t['rows_out'])} แถว · แถวเสีย = <strong>0</strong>)</li>
                 </ul>
-                <div class="note-pill">ไม่เติมค่าว่างด้วย 0 และไม่ลบทิ้งแถวซ้ำหรือ Outliers อัตโนมัติ เพื่อคงความถูกต้องทางสถิติ</div>
+                <div class="note-pill"><strong>จุดเล่าสำคัญ:</strong> ไม่เติม 0 แทนค่าว่าง และไม่ลบทิ้งแถวซ้ำอัตโนมัติ เพื่อไม่ให้ค่าเฉลี่ยในกราฟเพี้ยน</div>
               </div>
               <div class="card chart-card">
-                <div class="chart-head">จำนวนเซลล์ที่ปรับมาตรฐานแยกตามประเภท (ชุดข้อมูล P01–P20)</div>
+                <div class="chart-head">จำนวนช่องข้อมูลที่ระบบปรับปรุงให้สะอาด (แยกตามประเภทงาน)</div>
                 <div id="chart_slide_3" class="chart-box"></div>
               </div>
             </div>
@@ -313,21 +314,21 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
         # Slide 4
         slide_shell(
             4,
-            "Portfolio Scale & Web Architecture · สถาปัตยกรรมรองรับข้อมูลขนาดใหญ่",
-            "ย่อผลวิเคราะห์ข้อมูล 7.97 GB เป็น JSON ประสิทธิภาพสูง โหลดเว็บ < 1 วินาที",
+            "เบื้องหลังความเร็วเว็บ · จัดการไฟล์ใหญ่เกือบ 8 GB",
+            "ย่อข้อมูลขนาด 7.97 GB ให้เปิดบนหน้าเว็บได้ใน < 1 วินาที (ไม่ค้าง)",
             f"""
             <div class="two-col chart-split">
               <div class="card">
-                <h3>ความท้าทายและแนวทางวิศวกรรมข้อมูล</h3>
+                <h3>ปัญหาของไฟล์ใหญ่ และวิธีแก้แบบง่าย</h3>
                 <ul>
-                  <li><strong>3 ชุดใหญ่สุด:</strong> {top6[0]['code']} ({fmt_num(top6[0]['rows'])} แถว), {top6[1]['code']} ({fmt_num(top6[1]['rows'])} แถว), {top6[2]['code']} ({fmt_num(top6[2]['rows'])} แถว)</li>
-                  <li>การโหลด CSV ขนาด 6.07 GB บนเบราว์เซอร์โดยตรงทำให้หน่วยความจำเต็มและหน้าเว็บค้าง</li>
-                  <li><strong>ทางแก้:</strong> คำนวณสถิติ (Mean/Median/IQR/P95/Correlation) ครบ 100% ของแถวล่วงหน้าในไฟล์ JSON เฉพาะรายชุด แล้วใช้ Lazy-load บนเว็บ</li>
+                  <li><strong>ความท้าทาย:</strong> แค่ 3 ชุดใหญ่สุด (<code>{top6[0]['code']}</code>, <code>{top6[1]['code']}</code>, <code>{top6[2]['code']}</code>) ก็มีรวมกันเกือบ <strong>29 ล้านแถว</strong> แล้ว</li>
+                  <li><strong>ปัญหาถ้าทำแบบปกติ:</strong> ถ้าส่งไฟล์ CSV 6 GB ให้เว็บเปิดตรง ๆ เครื่องผู้ใช้จะค้างทันที</li>
+                  <li><strong>วิธีแก้ของเรา:</strong> ให้ Python คำนวณสถิติและสรุปข้อมูลกราฟไว้ล่วงหน้า <strong>ครบ 100%</strong> เป็นไฟล์ JSON เล็ก ๆ แล้วให้เว็บดึงมาแสดงเฉพาะชุดที่กดดู</li>
                 </ul>
-                <div class="note-pill">ผ่านเกณฑ์ 3.5.6: Initial Load ≤ 3 วิ และตัวกรองตอบสนอง ≤ 1 วิ พร้อมปุ่มวัดผลสด 3 รอบบนเว็บ</div>
+                <div class="note-pill"><strong>ผลลัพธ์:</strong> เปิดหน้าแรกใช้เวลา &lt; 1 วินาที (เกณฑ์ &le; 3 วิ) และสลับดูชุดข้อมูลทันใจ</div>
               </div>
               <div class="card chart-card">
-                <div class="chart-head">Top 6 ชุดข้อมูลที่มีจำนวนแถวสูงสุดใน P01–P20 (หน่วย: แถว)</div>
+                <div class="chart-head">6 ชุดข้อมูลที่มีขนาดใหญ่ที่สุดในระบบ (หน่วย: จำนวนแถว)</div>
                 <div id="chart_slide_4" class="chart-box"></div>
               </div>
             </div>
@@ -336,25 +337,21 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
         # Slide 5
         slide_shell(
             5,
-            "Findings 1 · โดเมนการเงิน (P04) และการค้าออนไลน์ (P01)",
-            "ข้อร้องเรียน Credit Reporting (P04) โตแตะ 7.31 ล้าน/ปี ขณะที่ค้าปลีก P01 พีค พ.ย.",
+            "ข้อค้นพบที่ 1 · การเงิน (P04) และการค้าออนไลน์ (P01)",
+            "ร้องเรียนเครดิตพุ่งแตะ 7.31 ล้านเรื่อง/ปี — ส่วนร้านค้าออนไลน์ขายดีสุดเดือน พ.ย.",
             f"""
             <div class="two-col chart-split">
               <div class="card">
-                <h3>P04 · CFPB Consumer Complaints ({fmt_num(p04['rows'])} เรื่อง)</h3>
-                <ul class="compact-list">
-                  <li>{esc(p04['insights'][0])}</li>
-                  <li>{esc(p04['insights'][1])}</li>
+                <h3>สรุป 2 เรื่องเด่นสำหรับอธิบาย</h3>
+                <ul>
+                  <li><strong>การเงิน (P04 · {fmt_num(p04['rows'])} เรื่อง):</strong> <strong>71%</strong> เป็นเรื่องร้องเรียน “รายงานเครดิต” (14.25 ล้านเรื่อง) และยอดพุ่งสูงต่อเนื่องถึง <strong>7.31 ล้านเรื่อง</strong> ในปี 2026 แม้ตอบกลับทันเวลาถึง 99.41%</li>
+                  <li><strong>ค้าปลีกออนไลน์ UK (P01 · {fmt_num(p01['rows'])} บิล):</strong> ยอดขายรวม <strong>£9.75 ล้าน</strong> โดย <strong>84%</strong> มาจากอังกฤษ และขายดีสุดเดือน <strong>พ.ย. 2011</strong> (£1.46 ล้าน)</li>
+                  <li><strong>ข้อควรระวัง (P01):</strong> มีบิลคืนสินค้า ~1.96% และไม่ระบุรหัสลูกค้า 24.93% ต้องแยกออกก่อนคิดยอดซื้อต่อคน</li>
                 </ul>
-                <h3 style="margin-top:0.14in;">P01 · UCI Online Retail ({fmt_num(p01['rows'])} รายการ)</h3>
-                <ul class="compact-list">
-                  <li>{esc(p01['insights'][0])}</li>
-                  <li>{esc(p01['insights'][1])}</li>
-                </ul>
-                <div class="note-pill">ข้อจำกัด P01: มีรายการคืนสินค้า ~1.96% และไม่มี CustomerID 24.93% (ต้องแยกก่อนคำนวณ ARPU)</div>
+                <div class="note-pill"><strong>นำไปใช้ต่อ:</strong> เตรียมทีมรองรับข้อร้องเรียนกลุ่มเครดิต และสต็อกสินค้าล่วงหน้าก่อนเดือน พ.ย.</div>
               </div>
               <div class="card chart-card">
-                <div class="chart-head">{esc(p04['charts'][0]['title'])}</div>
+                <div class="chart-head">แนวโน้มข้อร้องเรียนทางการเงินรายปี (P04: เพิ่มขึ้นต่อเนื่องหลังปี 2020)</div>
                 <div id="chart_slide_5" class="chart-box"></div>
               </div>
             </div>
@@ -363,21 +360,21 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
         # Slide 6
         slide_shell(
             6,
-            "Findings 2 · โดเมนการคมนาคมและปฏิบัติการเมือง (P08)",
-            "ดีเลย์ขาออกถ่ายทอดสู่ขาเข้าเกือบสมบูรณ์ (r = 0.963) โดยมี LateAircraft เป็นตัวเร่งหลัก",
+            "ข้อค้นพบที่ 2 · การบินและการเดินทาง (P08 · เสริม P07, P09)",
+            "การบิน (P08): ถ้าเครื่องออกช้า ขาเข้าแทบจะช้าตามทันที (สัมพันธ์กัน 96.3%)",
             f"""
             <div class="two-col chart-split">
               <div class="card">
-                <h3>P08 · BTS Airline On-Time Performance ({fmt_num(p08['rows'])} เที่ยวบิน)</h3>
+                <h3>อธิบายปัญหาสายการบินดีเลย์ใน 3 ข้อ</h3>
                 <ul>
-                  <li>{esc(p08['insights'][0])}</li>
-                  <li>{esc(p08['insights'][1])}</li>
-                  <li><strong>ข้อแนะนำปฏิบัติการ:</strong> {esc(p08['recommendations'][0])}</li>
+                  <li><strong>ช้าต่อกันเป็นลูกโซ่:</strong> ดีเลย์ขาออกกับขาเข้าวิ่งตามกันเกือบ 100% (<code>r = 0.963</code>) ใน {fmt_num(p08['rows'])} เที่ยวบิน</li>
+                  <li><strong>ตัวเลขที่ต้องระวัง:</strong> ปกติเครื่องถึงก่อนเวลา <code>8 นาที</code> แต่กลุ่ม <strong>5% ที่ช้าหนัก</strong> (P95) ดีเลย์นานเกิน <strong>74 นาที</strong></li>
+                  <li><strong>ต้นตอใหญ่สุด:</strong> ใน 98,130 เที่ยวบินที่ดีเลย์ สาเหตุหลักคือ <strong>ระบบสายการบิน</strong> (25.6 นาที) และ <strong>เครื่องจากรอบก่อนมาช้า</strong> (24.6 นาที)</li>
                 </ul>
-                <div class="note-pill">เสริม P07 & P09: NYC 311 พีคคำร้อง HEAT/HOT WATER ฤดูหนาว (ปิดงาน >99%) และ Taxi พีคช่วงเย็น-ค่ำ</div>
+                <div class="note-pill"><strong>เสริมเมือง NYC (P07 &amp; P09):</strong> คำร้องความร้อน (P07) พีคหน้าหนาว และ Taxi (P09) คนเรียกรถหนาแน่นช่วงเย็น–ค่ำ</div>
               </div>
               <div class="card chart-card">
-                <div class="chart-head">{esc(p08['charts'][1]['title'])}</div>
+                <div class="chart-head">สาเหตุความล่าช้าเฉลี่ยในเที่ยวบินที่ดีเลย์ (นาที) — ปัจจัยภายใน &amp; ลูกโซ่สูงกว่าอากาศ</div>
                 <div id="chart_slide_6" class="chart-box"></div>
               </div>
             </div>
@@ -386,21 +383,21 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
         # Slide 7
         slide_shell(
             7,
-            "Findings 3 · โดเมนสิ่งแวดล้อมและพลังงาน (P13 & P15)",
-            "PM2.5 ปักกิ่งพุ่งวิกฤตช่วงฤดูหนาว (P95 = 242 µg/m³) และเขตเมืองสูงกว่าชานเมืองชัด",
+            "ข้อค้นพบที่ 3 · สิ่งแวดล้อม (P13) และการใช้ไฟฟ้า (P15)",
+            "ฤดูหนาวฝุ่น PM2.5 พุ่งวิกฤต (P95 = 242) และคนใช้ไฟฟ้าพุ่งสูงตามพร้อมกัน",
             f"""
             <div class="two-col chart-split">
               <div class="card">
-                <h3>P13 · Beijing Multi-Site Air Quality ({fmt_num(p13['rows'])} ชม. · 12 สถานี)</h3>
+                <h3>ประเด็นสิ่งแวดล้อม &amp; พลังงานที่เข้าใจง่าย</h3>
                 <ul>
-                  <li>{esc(p13['insights'][0])}</li>
-                  <li>{esc(p13['insights'][1])}</li>
-                  <li><strong>ข้อแนะนำ:</strong> {esc(p13['recommendations'][0])}</li>
+                  <li><strong>ฝุ่นปักกิ่ง (P13 · 12 สถานี):</strong> ค่ากลางอยู่ที่ <code>55 µg/m³</code> แต่ช่วงพีค (P95) พุ่งถึง <strong>242 µg/m³</strong> โดยเขตเมืองมีฝุ่นมากกว่าชานเมืองทุกฤดู</li>
+                  <li><strong>ตัวแปรที่เกี่ยวข้อง:</strong> PM2.5 ขึ้นพร้อมกับฝุ่นหยาบ <code>PM10</code> (r = 0.884) แต่จะ <strong>ลดลงเมื่อมีลมพัดแรง</strong> (r = -0.272)</li>
+                  <li><strong>ไฟฟ้าลอนดอน (P15 · {fmt_num(p15_rows)} แถว):</strong> 29 ครัวเรือนใช้ไฟพุ่งสูงสุดช่วง <strong>ธ.ค.–ม.ค.</strong> จากการใช้เครื่องทำความร้อน</li>
                 </ul>
-                <div class="note-pill">P15 Smart Meter ({fmt_num(p15_rows)} แถว): โหลดไฟฟ้า 29 ครัวเรือนพีค ธ.ค.–ม.ค. ตามความต้องการทำความร้อน</div>
+                <div class="note-pill"><strong>นำไปใช้ต่อ:</strong> ตั้งระบบแจ้งเตือนภัยสุขภาพช่วงหน้าหนาว (พ.ย.–ก.พ.) และรณรงค์ลดโหลดไฟฟ้าช่วงพีค</div>
               </div>
               <div class="card chart-card">
-                <div class="chart-head">{esc((p13.get('stratified_chart') or p13['charts'][0])['title'])}</div>
+                <div class="chart-head">ค่าเฉลี่ย PM2.5 ตามฤดูกาล × พื้นที่ (เขตเมืองสูงกว่าชานเมือง และพีคสุดในฤดูหนาว)</div>
                 <div id="chart_slide_7" class="chart-box"></div>
               </div>
             </div>
@@ -409,25 +406,21 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
         # Slide 8
         slide_shell(
             8,
-            "Findings 4 · การกระจายตัวเบ้ขวาและ Class Imbalance (P16 & P20)",
-            "ข้อมูลประชากรและนิเวศวิทยาไม่สมดุลคลาสสูง — ต้องใช้ Median, IQR และ Weighting",
+            "ข้อค้นพบที่ 4 · การกระจายตัวไม่สมดุล (P20 & P16)",
+            "บทเรียนสถิติ: ข้อมูลจริงไม่สมดุลสูง — ห้ามตัดสินใจจาก “ค่าเฉลี่ย” เพียงอย่างเดียว",
             f"""
             <div class="two-col chart-split">
               <div class="card">
-                <h3>P20 · Census-Income (KDD) ({fmt_num(p20['rows'])} คน)</h3>
-                <ul class="compact-list">
-                  <li>{esc(p20['insights'][0])}</li>
-                  <li>{esc(p20['insights'][1])}</li>
+                <h3>2 ตัวอย่างชัดเจนจากข้อมูลจริง</h3>
+                <ul>
+                  <li><strong>รายได้ประชากร (P20 · {fmt_num(p20['rows'])} คน):</strong> คนมีรายได้สูง &gt;$50,000 มีเพียง <strong>6.20%</strong> (กลุ่มอายุ 45–64 ปี มีโอกาสสูงสุด โดยเฉพาะเพศชาย <code>24.1%</code>)</li>
+                  <li><strong>พื้นที่ป่า (P16 · {fmt_num(p16['rows'])} แปลง):</strong> ป่าหลักแค่ 2 ชนิดครอบคลุมพื้นที่ถึง <strong>85.2%</strong> ส่วนชนิดหายากมีแค่ <strong>0.47%</strong></li>
+                  <li><strong>ผลกระทบต่อ AI:</strong> ถ้าไม่ถ่วงน้ำหนักข้อมูล โมเดลจะทายแต่กลุ่มใหญ่แล้วเมินกลุ่มส่วนน้อย</li>
                 </ul>
-                <h3 style="margin-top:0.14in;">P16 · UCI Covertype ({fmt_num(p16['rows'])} แปลง)</h3>
-                <ul class="compact-list">
-                  <li>{esc(p16['insights'][0])}</li>
-                  <li>{esc(p16['insights'][1])}</li>
-                </ul>
-                <div class="note-pill">แนวทางโมเดล: ใช้ <code>instance_weight</code> (P20) และ Class Weighting (P16) แทนความแม่นยำรวม</div>
+                <div class="note-pill"><strong>หลักที่ถูกต้อง:</strong> รายงาน <strong>ค่ามัธยฐาน (Median) + P95</strong> คู่ค่าเฉลี่ย และใช้ตัวถ่วงน้ำหนักก่อนฝึกโมเดล</div>
               </div>
               <div class="card chart-card">
-                <div class="chart-head">{esc((p20.get('stratified_chart') or p20['charts'][0])['title'])}</div>
+                <div class="chart-head">สัดส่วนผู้มีรายได้ &gt;$50,000 (%) แยกตามช่วงอายุและเพศ (P20 Census-Income)</div>
                 <div id="chart_slide_8" class="chart-box"></div>
               </div>
             </div>
@@ -436,75 +429,79 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
         # Slide 9
         slide_shell(
             9,
-            "System Usability & Verification · ความพร้อมใช้งานตามเกณฑ์ 3.5.4 – 3.5.6",
-            "เว็บแดชบอร์ดออกแบบตามหลัก Overview → Detail พร้อมทดสอบประสิทธิภาพและแผนสำรอง",
+            "ความพร้อมของระบบเว็บ · ใช้ง่าย โปร่งใส มีแผนสำรอง",
+            "เว็บแดชบอร์ดพร้อมใช้งานจริง: ดูง่าย ตรวจสอบได้ และเปิดได้แม้ไม่มีอินเทอร์เน็ต",
             """
             <div class="three-col">
               <div class="card">
-                <h3>1. ความสะดวกและความปลอดภัย</h3>
+                <h3>1. ใช้งานง่าย &amp; ปลอดภัย</h3>
                 <ul>
-                  <li>Login Gateway (<code>judge / skill59</code>) แยกบทบาทกรรมการและนักวิเคราะห์</li>
-                  <li>Breadcrumb นำทางกลับหน้าหลักได้ในคลิกเดียว พร้อม Dark/Light Mode</li>
-                  <li>จัดการ Empty State พร้อมปุ่มรีเซ็ตตัวกรองทันทีเมื่อค้นหาไม่พบ</li>
-                  <li>Drawer ทดสอบประสิทธิภาพ 3 รอบและดูตัวอย่างสถานะระบบสด</li>
+                  <li><strong>เข้าสู่ระบบเร็ว:</strong> มีปุ่มกรอกรหัสทดสอบอัตโนมัติ (<code>judge / skill59</code>)</li>
+                  <li><strong>ไม่หลงทาง:</strong> เลือกดู P01–P20 ได้ในคลิกเดียว พร้อมปุ่มกลับหน้าหลักและค้นหา</li>
+                  <li><strong>สบายตา:</strong> สลับ <strong>โหมดสว่าง / โหมดมืด</strong> และจัดหมวดเป็น 4 ส่วนชัดเจน</li>
                 </ul>
               </div>
               <div class="card">
-                <h3>2. ความโปร่งใสและส่งออก</h3>
+                <h3>2. โปร่งใส &amp; ตรวจสอบได้จริง</h3>
                 <ul>
-                  <li><strong>20-Dataset Audit Table:</strong> แสดงแถว In/Out, % สมบูรณ์, Duplicates, Outliers และ FK Pass Rate</li>
-                  <li><strong>Export พร้อมใช้:</strong> ดาวน์โหลด Sample CSV (50 แถว) และ Data Dictionary CSV ทุกชุด</li>
-                  <li><strong>Print Report:</strong> สั่งพิมพ์รายงานหน้าเว็บเป็น PDF ได้ทุกหน้า</li>
+                  <li><strong>ตารางตรวจครบ 20 ชุด:</strong> โชว์แถวเข้า-ออก, % สมบูรณ์, แถวซ้ำ และค่าผิดปกติ</li>
+                  <li><strong>โหลดไปใช้ต่อได้ทันที:</strong> ปุ่มส่งออก <strong>CSV ตัวอย่าง 50 แถว</strong> และ <strong>พจนานุกรมข้อมูล</strong></li>
+                  <li><strong>ทดสอบความเร็วสด:</strong> มีปุ่มกดวัดความเร็ว 3 รอบบนหน้าเว็บจริง</li>
                 </ul>
               </div>
               <div class="card soft">
-                <h3>3. การเผยแพร่และแผนสำรอง</h3>
+                <h3>3. พร้อมนำเสนอทุกสถานการณ์</h3>
                 <ul>
-                  <li><strong>Primary (Cloud):</strong> Auto-deploy บน Vercel จาก GitHub <code>main</code></li>
-                  <li><strong>Offline Fail-safe:</strong> ไฟล์ <code>run_local.bat</code> / <code>run_local.ps1</code> เปิดพอร์ต 8080 ใช้งานออฟไลน์ 100%</li>
-                  <li><strong>สไลด์แยกฉบับ PDF:</strong> แยกออกจากเว็บตามมาตรฐานนำเสนอ ลดความซับซ้อน UI หน้าเว็บ</li>
+                  <li><strong>ออนไลน์:</strong> เปิดใช้งานจริงได้ที่<br /><code>ai-udon.vercel.app</code></li>
+                  <li><strong>แผนสำรอง (Offline):</strong> ดับเบิลคลิกไฟล์ <code>run_local.bat</code> เปิดเว็บได้ทันทีแม้เน็ตหลุด</li>
+                  <li><strong>สไลด์แยก PDF:</strong> แยกออกจากเว็บเป็นเอกสารชุดนี้ เพื่อความสะอาดตาในการนำเสนอ</li>
                 </ul>
               </div>
+            </div>
+            <div class="qa-bar" style="margin-top:0.16in;">
+              <strong>จุดเด่นด้านการใช้งาน:</strong> กดเข้าได้ทันทีในคลิกเดียวด้วยบัญชี <code>judge / skill59</code> · ข้อมูลทุกชุดโหลดลื่น &lt; 1 วินาที · มีคู่มือ 4 ขั้นตอนในตัวเว็บ
             </div>
             """,
         ),
         # Slide 10
         slide_shell(
             10,
-            "Actionable Recommendations & Q&A · แผนปฏิบัติการและข้อจำกัดที่ควรคำนึง",
-            "แผนปฏิบัติการ 3 ระยะ พร้อมผู้รับผิดชอบ ตัวชี้วัด และความพร้อมตอบคำถามกรรมการ",
+            "แผนงานในอนาคต & สรุปพร้อมตอบคำถาม · Action Plan & Q&A",
+            "แผนนำไปใช้จริง 3 ระยะ พร้อมผู้รับผิดชอบ และประเด็นสำคัญพร้อมตอบกรรมการ",
             f"""
             <div class="card" style="margin-bottom:0.16in;">
-              <h3>ข้อเสนอแนะเชิงปฏิบัติการตามกรอบเวลาและเจ้าของงาน</h3>
+              <h3>สรุปแผนปฏิบัติการ 3 ระยะ (ใครทำ · ทำอะไร · วัดผลอย่างไร)</h3>
               <table class="mini-table roadmap">
                 <thead>
-                  <tr><th>กรอบเวลา</th><th>เจ้าของงาน (Owner)</th><th>แนวทางดำเนินการ (Action)</th><th>ตัวชี้วัด / เกณฑ์เป้าหมาย</th></tr>
+                  <tr><th>ระยะเวลา</th><th>ผู้รับผิดชอบ</th><th>สิ่งที่ลงมือทำได้ทันที</th><th>เป้าหมายที่วัดผลได้</th></tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>ระยะสั้น</strong><br>(1–2 สัปดาห์)</td>
-                    <td>ทีมวิศวกรรมข้อมูล</td>
-                    <td>นำ Pipeline แบบ Streaming + Data Dictionary จาก <code>P01–P20</code> เป็นมาตรฐาน Pre-processing องค์กร</td>
-                    <td>อัตราสูญหาย = <strong>0 แถว</strong>, malformed_rows = 0</td>
+                    <td>ทีมจัดการข้อมูล</td>
+                    <td>ใช้สคริปต์คลีนอัตโนมัติและคู่มือคอลัมน์จาก P01–P20 เป็นมาตรฐานตั้งต้นของทุกงาน</td>
+                    <td><strong>ข้อมูลไม่ตกหล่น (0 แถว)</strong> และไม่มีแถวพัง</td>
                   </tr>
                   <tr>
                     <td><strong>ระยะกลาง</strong><br>(1–3 เดือน)</td>
-                    <td>ฝ่ายปฏิบัติการ & บริการ</td>
-                    <td>ตั้งระบบแจ้งเตือนเกณฑ์ P95 สำหรับ SLA ข้อร้องเรียน P04, ดีเลย์ hub P08 และค่าฝุ่นฤดูหนาว P13</td>
-                    <td>ลดความล่าช้าสะสม <code>LateAircraftDelay</code> และ PM2.5 แจ้งเตือนล่วงหน้า 24 ชม.</td>
+                    <td>ฝ่ายปฏิบัติการ</td>
+                    <td>ตั้งแจ้งเตือนเมื่อค่าเกินเกณฑ์ P95 (คำร้องเครดิต P04, ดีเลย์ P08, ฝุ่นฤดูหนาว P13)</td>
+                    <td>ลดดีเลย์สะสม และเตือนภัยฝุ่นล่วงหน้า 24 ชม.</td>
                   </tr>
                   <tr>
                     <td><strong>ระยะยาว</strong><br>(3–6 เดือน)</td>
-                    <td>ทีม Data Science</td>
-                    <td>พัฒนาโมเดลทำนายดีเลย์ (P08) และจำแนกกลุ่มรายได้/ชนิดป่า (P20, P16) ด้วย Weighted Class</td>
-                    <td>ใช้ <code>instance_weight</code> / F1-Score แทน Accuracy ทั่วไป</td>
+                    <td>ทีมพัฒนาโมเดล AI</td>
+                    <td>ต่อยอดโมเดลทายเที่ยวบินดีเลย์ (P08) และจำแนกรายได้/ชนิดป่า (P20, P16)</td>
+                    <td>ใช้ตัวถ่วงน้ำหนัก + F1-Score แทนความแม่นยำรวม</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <div class="qa-bar">
-              <strong>ความพร้อมตอบคำถาม (Q&A Ready):</strong>
-              ตัวเลขทุกหน้าตรงกับ <code>data_cleaned/</code> ({fmt_num(t['rows_out'])} แถว) · ทดสอบ DOM และกราฟ 20/20 ชุดผ่านเบราว์เซอร์จริงแล้ว · พร้อมสาธิตสดบนหน้าแดชบอร์ด
+              <strong>สรุป 3 จุดแข็งพร้อมสาธิตสด (Q&amp;A):</strong>
+              (1) ข้อมูลครบ 100% ({fmt_num(t['rows_out'])} แถว ไม่ตกหล่น) &nbsp;·&nbsp;
+              (2) สถิติและกราฟคำนวณครบทั้ง 20 ชุด &nbsp;·&nbsp;
+              (3) เว็บออนไลน์ + ออฟไลน์ + สไลด์ PDF ครบจบในระบบเดียว
             </div>
             """,
         ),
@@ -578,18 +575,18 @@ def build_slides_html(overview: dict[str, Any], details: dict[str, dict[str, Any
       padding: 0.18in 0.20in; display: flex; flex-direction: column;
     }}
     .card.soft {{ background: #f8fafc; border-color: #dbe4f0; }}
-    .card h3 {{ font-size: 13.5pt; font-weight: 700; color: #1e3a8a; margin-bottom: 0.10in; border-left: 4px solid #2563eb; padding-left: 8px; }}
-    .card ul {{ padding-left: 0.22in; font-size: 11.5pt; line-height: 1.48; color: #1e293b; }}
-    .card ul li {{ margin-bottom: 0.08in; }}
-    .card ul.compact-list {{ font-size: 11pt; line-height: 1.42; }}
-    .card ul.compact-list li {{ margin-bottom: 0.06in; }}
+    .card h3 {{ font-size: 13.8pt; font-weight: 700; color: #1e3a8a; margin-bottom: 0.12in; border-left: 4px solid #2563eb; padding-left: 9px; }}
+    .card ul {{ padding-left: 0.22in; font-size: 12pt; line-height: 1.54; color: #1e293b; }}
+    .card ul li {{ margin-bottom: 0.11in; }}
+    .card ul.compact-list {{ font-size: 11.5pt; line-height: 1.46; }}
+    .card ul.compact-list li {{ margin-bottom: 0.08in; }}
     code {{
       font-family: Consolas, monospace; font-size: 10pt; background: #eff6ff;
       padding: 1px 5px; border-radius: 4px; color: #1d4ed8; border: 1px solid #dbeafe;
     }}
     .note-pill {{
       margin-top: auto; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb;
-      border-radius: 8px; padding: 0.09in 0.12in; font-size: 10.5pt; color: #1e3a8a; font-weight: 500;
+      border-radius: 8px; padding: 0.10in 0.13in; font-size: 11pt; color: #1e3a8a; line-height: 1.42; font-weight: 500;
     }}
     .chart-card {{ padding: 0.14in 0.16in; background: #ffffff; }}
     .chart-head {{ font-size: 11.5pt; font-weight: 700; color: #0f172a; margin-bottom: 0.06in; text-align: center; }}
